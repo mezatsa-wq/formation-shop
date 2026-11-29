@@ -2,10 +2,10 @@
   #fs-push-panel {
     position: fixed;
     right: 18px;
-    bottom: 142px;
+    bottom: calc(94px + env(safe-area-inset-bottom, 0px));
     z-index: 10001;
-    width: min(390px, calc(100vw - 28px));
-    padding: 19px;
+    width: min(420px, calc(100vw - 36px));
+    padding: 18px;
     color: #f8fafc;
     background: linear-gradient(145deg, #11152a, #0b1020 72%);
     border: 1px solid rgba(139, 92, 246, .55);
@@ -112,9 +112,29 @@
   @media (max-width: 480px) {
     #fs-push-panel {
       right: 14px;
-      bottom: 130px;
+      bottom: calc(88px + env(safe-area-inset-bottom, 0px));
       width: calc(100vw - 28px);
     }
+  }
+
+  /* Responsive modal-like placement: keep the prompt inside the usable viewport */
+  @media (max-width: 600px) {
+    #fs-push-panel {
+      left: 50%; right: auto; top: 50%; bottom: auto;
+      transform: translate(-50%, -50%);
+      width: min(440px, calc(100vw - 32px));
+      max-height: calc(100dvh - 140px - env(safe-area-inset-bottom, 0px));
+      overflow-y: auto; box-sizing: border-box; padding: 16px;
+      border-radius: 22px;
+    }
+    .fs-push-icon { flex-basis: 44px; height: 44px; font-size: 21px; }
+    .fs-push-copy h3 { font-size: 15px; }
+    .fs-push-copy p { font-size: 13px; line-height: 1.45; }
+    #fs-push-action { margin-top: 14px; padding: 12px; font-size: 14px; }
+    #fs-push-status { font-size: 12px; }
+  }
+  @media (max-height: 700px) and (max-width: 600px) {
+    #fs-push-panel { max-height: calc(100dvh - 110px - env(safe-area-inset-bottom, 0px)); padding: 14px; }
   }
 </style>
 
