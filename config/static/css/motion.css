@@ -1,0 +1,8 @@
+/* Subtle, accessible motion and scroll reveal */
+@keyframes fs-fade-up { from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)} }
+@keyframes fs-glow-pulse { 0%,100%{box-shadow:0 0 0 rgba(124,58,237,0)}50%{box-shadow:0 0 28px rgba(124,58,237,.13)} }
+.fs-reveal {opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform;}
+.fs-reveal.fs-visible {opacity:1;transform:none;will-change:auto;}
+.fs-reveal[data-reveal-delay="1"]{transition-delay:80ms}.fs-reveal[data-reveal-delay="2"]{transition-delay:140ms}.fs-reveal[data-reveal-delay="3"]{transition-delay:200ms}
+:where(button,a,.btn,.course-card,.product-card,.document-card) {transition:color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease;}
+@media(prefers-reduced-motion:reduce){.fs-reveal{opacity:1;transform:none;transition:none;will-change:auto}*,*:before,*:after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

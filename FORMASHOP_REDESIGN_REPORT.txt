@@ -1,0 +1,18 @@
+FormaShop — UI foundation refresh
+
+Changes included in this archive:
+- Extracted the large navigation/menu/footer style block from base.html into a dedicated static stylesheet.
+- Added design-system.css as a centralized layer for theme tokens, shared surfaces, forms, header/footer, focus states, and common UI treatments.
+- Added motion.css for accessible scroll-reveal and subtle motion, including reduced-motion support.
+- Expanded the existing IntersectionObserver reveal target set in the base template.
+- Preserved existing Django app logic, routes, templates, migrations, and database file; no database migrations were added.
+- Added ignore entries for editor files/logs.
+
+Validation:
+- The archive and template/CSS changes were inspected.
+- Django system check could not be executed in this environment because Django is not installed here. Do not consider this archive fully runtime-tested until check and smoke tests are run in the project's environment.
+
+Deployment safety:
+- Do not upload or overwrite the production db.sqlite3 with the file bundled in this archive.
+- Back up production DB and media first. Update source/static files, run collectstatic, and reload only after review/testing.
+- No backend/payment/order/wallet/notification logic was intentionally rewritten as part of this CSS foundation change.

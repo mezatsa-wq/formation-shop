@@ -20,3 +20,8 @@ scripts/generate_vapid.py
 
 # Fichiers de sauvegarde
 *.backup
+# Editor and build caches
+.idea/
+.vscode/
+*.log
+.DS_Store

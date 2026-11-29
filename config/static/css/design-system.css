@@ -1,0 +1,71 @@
+/* FormaShop design tokens — single source of truth for the UI */
+:root {
+  --fs-bg: #080b16;
+  --fs-surface: #11182a;
+  --fs-surface2: #17213a;
+  --fs-text: #f1f5f9;
+  --fs-muted: #aab5c9;
+  --fs-border: rgba(148,163,184,.18);
+  --fs-accent: #8b5cf6;
+  --fs-accent2: #2563eb;
+  --fs-accent-soft: rgba(139,92,246,.13);
+  --fs-gradient: linear-gradient(135deg,#7c3aed 0%,#5b56e8 55%,#2563eb 100%);
+  --fs-shadow: 0 18px 48px rgba(0,0,0,.24);
+  --fs-shadow-soft: 0 10px 30px rgba(0,0,0,.14);
+  --fs-radius: 20px;
+  --fs-radius-sm: 13px;
+  --fs-content-width: 1200px;
+  color-scheme: dark;
+}
+html[data-fs-theme="light"] {
+  --fs-bg: #f4f6fb;
+  --fs-surface: #ffffff;
+  --fs-surface2: #edf1f8;
+  --fs-text: #182033;
+  --fs-muted: #667085;
+  --fs-border: rgba(31,41,55,.13);
+  --fs-accent-soft: rgba(124,58,237,.09);
+  --fs-shadow: 0 18px 48px rgba(15,23,42,.09);
+  --fs-shadow-soft: 0 10px 30px rgba(15,23,42,.06);
+  color-scheme: light;
+}
+html[data-fs-theme="dark"] { color-scheme: dark; }
+html[data-fs-theme="light"] body,
+html[data-fs-theme="light"] .site-wrapper { background:var(--fs-bg);color:var(--fs-text); }
+body { color:var(--fs-text);transition:background-color .25s ease,color .25s ease; }
+.site-main { width:100%; }
+:where(.card,.course-card,.product-card,.document-card,.dashboard-card,.panel,.section-card,.form-card,.application-card) {
+  border-radius:var(--fs-radius);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+:where(.course-card,.product-card,.document-card,.feature-card,.category-card,.dashboard-card):hover {
+  transform:translateY(-3px);box-shadow:var(--fs-shadow-soft);
+}
+:where(input,textarea,select,.form-control) { border-radius:var(--fs-radius-sm); }
+:focus-visible { outline:2px solid var(--fs-accent);outline-offset:3px; }
+/* Unified common surfaces and form controls in both themes */
+:where(.card,.panel,.section-card,.form-card,.application-card,.dashboard-card,.modal,.notification-card) {
+  border-color:var(--fs-border);
+}
+html[data-fs-theme="light"] :where(.card,.panel,.section-card,.form-card,.application-card,.dashboard-card,.modal,.notification-card,.course-card,.product-card,.document-card) {
+  background-color:var(--fs-surface);color:var(--fs-text);border-color:var(--fs-border);
+}
+html[data-fs-theme="light"] :where(input,textarea,select,.form-control) {
+  background:var(--fs-surface);color:var(--fs-text);border:1px solid var(--fs-border);
+}
+html[data-fs-theme="light"] :where(label,p,li,small,span) { color:inherit; }
+html[data-fs-theme="light"] :where(.muted,.text-muted,.subtitle,.description) { color:var(--fs-muted); }
+html[data-fs-theme="light"] :where(.navbar,.mobile-menu,.site-footer,.fs-bottom-nav) {
+  background:var(--fs-surface);color:var(--fs-text);border-color:var(--fs-border);
+}
+html[data-fs-theme="light"] :where(.navbar a,.desktop-navigation a,.mobile-navigation a) { color:var(--fs-text); }
+html[data-fs-theme="light"] :where(.hero,.hero-section,.page-hero) { color:var(--fs-text); }
+html[data-fs-theme="light"] :where(.hero,.hero-section,.page-hero) { background:linear-gradient(135deg,#fff,#f0edff); }
+html[data-fs-theme="light"] :where(button,.btn,.button,.form-submit) { color:inherit; }
+html[data-fs-theme="light"] :where(.btn-primary,.button-primary,.form-submit,[type="submit"]) { color:#fff; }
+/* Header and shell are intentionally controlled centrally, not by page overrides */
+.navbar {background:rgba(8,11,22,.88);border-bottom:1px solid var(--fs-border);}
+html[data-fs-theme="light"] .navbar {background:rgba(255,255,255,.9);}
+.mobile-menu {background:var(--fs-surface);color:var(--fs-text);border-color:var(--fs-border);}
+.fs-bottom-nav {background:var(--fs-surface);color:var(--fs-text);border-color:var(--fs-border);}
+.site-footer {background:var(--fs-surface);color:var(--fs-text);border-color:var(--fs-border);}
+html[data-fs-theme="light"] :where(.mobile-menu a,.mobile-menu button,.fs-settings-panel a) {color:var(--fs-text);}
