@@ -1,0 +1,655 @@
+{% extends "base.html" %}
+
+{% block title %}Commande #{{ order.id }} — FormaShop{% endblock %}
+
+{% block content %}
+
+<style>
+    .order-detail-page {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 0 18px 70px;
+        color: #f5f3ff;
+    }
+
+    .order-header,
+    .detail-card,
+    .progress-card,
+    .actions-card {
+        background: linear-gradient(135deg, #171a31, #0f1320);
+        border: 1px solid rgba(143, 112, 255, .18);
+        box-shadow: 0 18px 45px rgba(0,0,0,.24);
+    }
+
+    .order-header {
+        border-radius: 24px;
+        padding: 28px;
+        margin-bottom: 20px;
+    }
+
+    .order-header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .order-header h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+    }
+
+    .order-number {
+        color: #aaa5c7;
+        font-size: 14px;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 13px;
+        background: rgba(143,112,255,.15);
+        color: #b8aaff;
+        border: 1px solid rgba(143,112,255,.3);
+        white-space: nowrap;
+    }
+
+    .status-cancelled {
+        background: rgba(255,70,100,.12);
+        color: #ff8298;
+        border-color: rgba(255,70,100,.3);
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .detail-card {
+        border-radius: 22px;
+        padding: 24px;
+    }
+
+    .detail-card h2,
+    .progress-card h2,
+    .actions-card h2 {
+        margin: 0 0 20px;
+        font-size: 19px;
+        color: #fff;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .info-row:last-child {
+        border-bottom: 0;
+    }
+
+    .info-label {
+        color: #9995b2;
+    }
+
+    .info-value {
+        text-align: right;
+        font-weight: 600;
+        color: #f4f2ff;
+    }
+
+    .progress-card,
+    .actions-card {
+        margin-top: 20px;
+        border-radius: 22px;
+        padding: 25px;
+    }
+
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+
+    .step {
+        padding: 18px;
+        border-radius: 16px;
+        background: #171a31;
+        border: 1px solid rgba(255,255,255,.06);
+    }
+
+    .step.done {
+        border-color: rgba(105,88,245,.5);
+        background: rgba(105,88,245,.10);
+    }
+
+    .step-icon {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .step-title {
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .step-text {
+        color: #9995b2;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .actions-description {
+        color: #9995b2;
+        margin-bottom: 20px;
+        line-height: 1.6;
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .action-btn {
+        border: 0;
+        text-decoration: none;
+        cursor: pointer;
+        padding: 13px 20px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 14px;
+        transition: .2s ease;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .action-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .primary-btn {
+        background: linear-gradient(135deg, #6958f5, #8f70ff);
+        color: white;
+        box-shadow: 0 8px 22px rgba(105,88,245,.25);
+    }
+
+    .success-btn {
+        background: linear-gradient(135deg, #18a878, #24c998);
+        color: white;
+        box-shadow: 0 8px 22px rgba(24,168,120,.20);
+    }
+
+    .danger-btn {
+        background: rgba(255,70,100,.12);
+        color: #ff8298;
+        border: 1px solid rgba(255,70,100,.25);
+    }
+
+    .secondary-btn {
+        background: #20243a;
+        color: #ddd9f5;
+        border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .notice {
+        padding: 15px 17px;
+        border-radius: 14px;
+        margin-top: 18px;
+        background: rgba(105,88,245,.10);
+        border: 1px solid rgba(105,88,245,.2);
+        color: #c9c3ef;
+        line-height: 1.5;
+    }
+
+    .seller-action-highlight {
+        padding: 18px;
+        margin-bottom: 18px;
+        border-radius: 16px;
+        background: linear-gradient(
+            135deg,
+            rgba(24,168,120,.12),
+            rgba(36,201,152,.05)
+        );
+        border: 1px solid rgba(36,201,152,.25);
+    }
+
+    .seller-action-highlight strong {
+        display: block;
+        color: #71e0ba;
+        margin-bottom: 6px;
+    }
+
+    .seller-action-highlight p {
+        margin: 0;
+        color: #aaa5c7;
+        line-height: 1.5;
+        font-size: 14px;
+    }
+
+    .cancelled-box {
+        background: rgba(255,70,100,.08);
+        border: 1px solid rgba(255,70,100,.25);
+        color: #ff9aac;
+        padding: 18px;
+        border-radius: 16px;
+        margin-top: 20px;
+    }
+
+    .seller-action-form {
+        display: inline-block;
+    }
+
+    @media (max-width: 700px) {
+        .order-detail-page {
+            margin: 20px auto;
+            padding: 0 12px 40px;
+        }
+
+        .order-header {
+            padding: 20px;
+            border-radius: 18px;
+        }
+
+        .order-header-top {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .order-header h1 {
+            font-size: 23px;
+        }
+
+        .status-badge {
+            width: 100%;
+        }
+
+        .detail-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .detail-card,
+        .progress-card,
+        .actions-card {
+            padding: 18px;
+            border-radius: 18px;
+        }
+
+        .info-row {
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .info-value {
+            text-align: left;
+        }
+
+        .steps {
+            grid-template-columns: 1fr;
+        }
+
+        .actions {
+            flex-direction: column;
+        }
+
+        .action-btn {
+            width: 100%;
+            min-height: 48px;
+        }
+    }
+</style>
+
+<div class="order-detail-page">
+
+    <div class="order-header">
+        <div class="order-header-top">
+            <div>
+                <h1>📦 Détails de la commande</h1>
+                <div class="order-number">
+                    Commande #{{ order.id }}
+                </div>
+            </div>
+
+            {% if order.status == "cancelled" %}
+                <span class="status-badge status-cancelled">
+                    ❌ Commande annulée
+                </span>
+            {% elif order.status == "pending" %}
+                <span class="status-badge">
+                    ⏳ En attente du vendeur
+                </span>
+            {% elif order.status == "seller_delivered" %}
+                <span class="status-badge">
+                    🚚 Livrée par le vendeur
+                </span>
+            {% elif order.status == "customer_received" %}
+                <span class="status-badge">
+                    ✅ Réception confirmée
+                </span>
+            {% elif order.status == "delivered" %}
+                <span class="status-badge">
+                    🎉 Commande terminée
+                </span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="detail-grid">
+
+        <div class="detail-card">
+            <h2>🛍️ Produit</h2>
+
+            <div class="info-row">
+                <span class="info-label">Produit</span>
+                <span class="info-value">
+                    {% if order.product %}
+                        {{ order.product.name }}
+                    {% else %}
+                        Produit supprimé
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Quantité</span>
+                <span class="info-value">
+                    {{ order.quantity }}
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Montant</span>
+                <span class="info-value">
+                    {{ order.total_price }} FCFA
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Date</span>
+                <span class="info-value">
+                    {{ order.created_at|date:"d/m/Y H:i" }}
+                </span>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h2>🚚 Livraison</h2>
+
+            <div class="info-row">
+                <span class="info-label">Nom</span>
+                <span class="info-value">
+                    {{ order.full_name }}
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Téléphone</span>
+                <span class="info-value">
+                    {{ order.phone_number }}
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Quartier</span>
+                <span class="info-value">
+                    {{ order.neighborhood|default:"—" }}
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Adresse</span>
+                <span class="info-value">
+                    {{ order.delivery_address }}
+                </span>
+            </div>
+
+            {% if order.delivery_deadline %}
+                <div class="info-row">
+                    <span class="info-label">Date limite</span>
+                    <span class="info-value">
+                        {{ order.delivery_deadline|date:"d/m/Y H:i" }}
+                    </span>
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="progress-card">
+        <h2>📊 Progression de la commande</h2>
+
+        <div class="steps">
+
+            <div class="step {% if order.seller_confirmed %}done{% endif %}">
+                <div class="step-icon">
+                    {% if order.seller_confirmed %}✅{% else %}🚚{% endif %}
+                </div>
+
+                <div class="step-title">
+                    Livraison vendeur
+                </div>
+
+                <div class="step-text">
+                    {% if order.seller_confirmed %}
+                        Le vendeur a accepté la commande et confirmé sa livraison.
+                        {% if order.seller_confirmed_at %}
+                            <br>{{ order.seller_confirmed_at|date:"d/m/Y H:i" }}
+                        {% endif %}
+                    {% else %}
+                        En attente de l'acceptation du vendeur.
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="step {% if order.customer_confirmed %}done{% endif %}">
+                <div class="step-icon">
+                    {% if order.customer_confirmed %}✅{% else %}📦{% endif %}
+                </div>
+
+                <div class="step-title">
+                    Réception client
+                </div>
+
+                <div class="step-text">
+                    {% if order.customer_confirmed %}
+                        Le client a confirmé avoir reçu la commande.
+                        {% if order.customer_confirmed_at %}
+                            <br>{{ order.customer_confirmed_at|date:"d/m/Y H:i" }}
+                        {% endif %}
+                    {% else %}
+                        En attente de la confirmation du client.
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="step {% if order.admin_validated %}done{% endif %}">
+                <div class="step-icon">
+                    {% if order.admin_validated %}✅{% else %}🛡️{% endif %}
+                </div>
+
+                <div class="step-title">
+                    Validation finale
+                </div>
+
+                <div class="step-text">
+                    {% if order.admin_validated %}
+                        La commande a été définitivement validée.
+                    {% else %}
+                        En attente de la validation finale de l'administration.
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    {% if order.status == "cancelled" %}
+
+        <div class="cancelled-box">
+            <strong>❌ Cette commande a été annulée.</strong><br>
+            Aucune nouvelle action ne peut être effectuée sur cette commande.
+        </div>
+
+    {% else %}
+
+        <div class="actions-card">
+            <h2>⚡ Actions disponibles</h2>
+
+            <div class="actions-description">
+                Les actions disponibles dépendent de votre rôle et de l'état actuel de la commande.
+            </div>
+
+            {# ========================================================= #}
+            {# VENDEUR                                                    #}
+            {# ========================================================= #}
+
+            {% if request.user == order.seller or order.product and request.user == order.product.seller %}
+
+                {% if order.status == "pending" and not order.seller_confirmed and not order.admin_validated %}
+
+                    <div class="seller-action-highlight">
+                        <strong>🛍️ Nouvelle commande à traiter</strong>
+                        <p>
+                            Cette commande vous est destinée. Vérifiez les informations
+                            de livraison puis acceptez-la pour lancer la livraison.
+                        </p>
+                    </div>
+
+                    <form method="post"
+                          action="{% url 'seller_confirm_delivery' order.id %}"
+                          class="seller-action-form">
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="action-btn success-btn">
+                            ✓ Accepter la commande
+                        </button>
+                    </form>
+
+                {% elif order.seller_confirmed %}
+
+                    <div class="notice">
+                        ✅ Vous avez déjà accepté cette commande et confirmé sa livraison.
+                        Le client doit maintenant confirmer la réception.
+                    </div>
+
+                {% endif %}
+
+            {% endif %}
+
+            <div class="actions" style="margin-top:18px;">
+
+                {# CLIENT : confirmer réception #}
+                {% if request.user == order.user %}
+                    {% if order.seller_confirmed and not order.customer_confirmed and not order.admin_validated %}
+
+                        <form method="post"
+                              action="{% url 'customer_confirm_receipt' order.id %}">
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="action-btn success-btn">
+                                📦 Confirmer la réception
+                            </button>
+                        </form>
+
+                    {% endif %}
+                {% endif %}
+
+                {# CLIENT : annuler #}
+                {% if request.user == order.user %}
+                    {% if not order.seller_confirmed and not order.customer_confirmed and not order.admin_validated %}
+
+                        <form method="post"
+                              action="{% url 'cancel_order' order.id %}">
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="action-btn danger-btn">
+                                ❌ Annuler la commande
+                            </button>
+                        </form>
+
+                    {% endif %}
+                {% endif %}
+
+                {# ADMIN : validation finale #}
+                {% if request.user.is_staff %}
+                    {% if order.seller_confirmed and order.customer_confirmed and not order.admin_validated %}
+
+                        <form method="post"
+                              action="{% url 'admin_validate_order' order.id %}">
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="action-btn primary-btn">
+                                🛡️ Valider définitivement
+                            </button>
+                        </form>
+
+                    {% endif %}
+                {% endif %}
+
+            </div>
+
+            {% if order.status == "pending" and not order.seller_confirmed %}
+
+                <div class="notice">
+                    ⏳ La commande attend l'acceptation du vendeur.
+                </div>
+
+            {% elif order.seller_confirmed and not order.customer_confirmed %}
+
+                <div class="notice">
+                    📦 La livraison a été acceptée par le vendeur.
+                    Le client doit maintenant confirmer la réception.
+                </div>
+
+            {% elif order.customer_confirmed and not order.admin_validated %}
+
+                <div class="notice">
+                    🛡️ Les confirmations vendeur et client sont terminées.
+                    La commande attend la validation finale de l'administration.
+                </div>
+
+            {% elif order.admin_validated %}
+
+                <div class="notice">
+                    🎉 Cette commande est complètement terminée.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+    <div class="actions" style="margin-top:20px;">
+
+        <a href="{% url 'my_orders' %}"
+           class="action-btn secondary-btn">
+            ← Mes commandes
+        </a>
+
+        {% if request.user == order.seller or order.product and request.user == order.product.seller %}
+            <a href="{% url 'seller_orders' %}"
+               class="action-btn secondary-btn">
+                📦 Commandes vendeur
+            </a>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

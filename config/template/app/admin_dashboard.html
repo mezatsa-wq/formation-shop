@@ -1,0 +1,2032 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administration — FormaShop</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* =========================================================
+   VENDEURS PREMIUM — FORMA SHOP
+   ========================================================= */
+
+.premium-dashboard-card {
+    position: relative;
+    margin-top: 28px;
+    padding: 28px;
+    border: 1px solid rgba(124, 58, 237, 0.28);
+    border-radius: 22px;
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(124, 58, 237, 0.16),
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(17, 24, 39, 0.98),
+            rgba(11, 16, 32, 0.98)
+        );
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+}
+
+.premium-dashboard-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        #7c3aed,
+        #2563eb,
+        #7c3aed
+    );
+}
+
+.premium-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.premium-title-area {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.premium-kicker {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 7px;
+    color: #a78bfa;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.premium-kicker::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #8b5cf6;
+    box-shadow: 0 0 12px rgba(139, 92, 246, 0.8);
+}
+
+.premium-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.premium-description {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.premium-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    background: rgba(245, 158, 11, 0.10);
+    color: #fbbf24;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.premium-count-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f59e0b;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+}
+
+.premium-request {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.025);
+    transition: all 0.25s ease;
+}
+
+.premium-request:hover {
+    border-color: rgba(124, 58, 237, 0.35);
+    background: rgba(124, 58, 237, 0.06);
+    transform: translateY(-1px);
+}
+
+.premium-user {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.premium-avatar {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #2563eb
+    );
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    box-shadow:
+        0 8px 20px rgba(124, 58, 237, 0.25);
+}
+
+.premium-user-info {
+    min-width: 0;
+}
+
+.premium-username {
+    margin: 0 0 4px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.premium-request-label {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.premium-badge {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(124, 58, 237, 0.14);
+    color: #a78bfa;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.premium-details {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.premium-detail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.045);
+    color: #cbd5e1;
+    font-size: 11px;
+}
+
+.premium-amount {
+    color: #fbbf24;
+    font-weight: 800;
+}
+
+.premium-action {
+    flex-shrink: 0;
+}
+
+.premium-verify-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border-radius: 11px;
+    border: 1px solid rgba(124, 58, 237, 0.35);
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #2563eb
+    );
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 750;
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.18);
+    transition: all 0.25s ease;
+}
+
+.premium-verify-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 25px rgba(124, 58, 237, 0.30);
+}
+
+.premium-view-all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.025);
+    color: #c4b5fd !important;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.premium-view-all:hover {
+    background: rgba(124, 58, 237, 0.10);
+    border-color: rgba(124, 58, 237, 0.30);
+}
+
+.premium-empty {
+    padding: 30px 20px;
+    text-align: center;
+    border: 1px dashed rgba(255, 255, 255, 0.09);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.premium-empty-icon {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.10);
+    color: #4ade80;
+    font-size: 20px;
+}
+
+.premium-empty h3 {
+    margin: 0 0 5px;
+    color: #e2e8f0;
+    font-size: 14px;
+}
+
+.premium-empty p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 800px) {
+
+    .premium-header {
+        flex-direction: column;
+    }
+
+    .premium-request {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .premium-action {
+        width: 100%;
+    }
+
+    .premium-verify-btn {
+        width: 100%;
+    }
+}
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        night: "#070910",
+                        panel: "#0d111b",
+                        panel2: "#111725",
+                        purple: "#7c5cff",
+                        purple2: "#6240e8"
+                    },
+                    boxShadow: {
+                        premium:
+                            "0 25px 80px rgba(0,0,0,.35)"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+
+<body class="bg-night text-white min-h-screen">
+
+
+<!-- =====================================================
+     MOBILE OVERLAY
+===================================================== -->
+
+<div
+    id="adminOverlay"
+    class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 hidden lg:hidden"
+></div>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside
+    id="adminSidebar"
+    class="
+        fixed
+        top-0
+        left-0
+        z-50
+        h-screen
+        w-[280px]
+        bg-panel
+        border-r
+        border-white/10
+        flex
+        flex-col
+        transform
+        -translate-x-full
+        lg:translate-x-0
+        transition-transform
+        duration-300
+    "
+>
+
+    <div class="h-20 px-7 flex items-center border-b border-white/10">
+
+        <a
+            href="{% url 'admin_dashboard' %}"
+            class="text-2xl font-black tracking-tight"
+        >
+            Forma<span class="text-purple">Shop</span>
+        </a>
+
+    </div>
+
+
+    <div class="px-6 py-5">
+
+        <div
+            class="
+                flex
+                items-center
+                gap-3
+                p-3
+                rounded-2xl
+                bg-white/[0.035]
+                border
+                border-white/[0.06]
+            "
+        >
+
+            <div
+                class="
+                    w-10
+                    h-10
+                    rounded-xl
+                    bg-gradient-to-br
+                    from-purple
+                    to-purple2
+                    flex
+                    items-center
+                    justify-center
+                    font-bold
+                    shadow-lg
+                    shadow-purple/20
+                "
+            >
+                {{ request.user.username|first|upper }}
+            </div>
+
+            <div class="min-w-0">
+
+                <p class="text-sm font-semibold truncate">
+                    {{ request.user.username }}
+                </p>
+
+                <p class="text-xs text-slate-500">
+                    Administrateur
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         NAVIGATION
+    ================================================= -->
+
+    <nav class="flex-1 px-4 overflow-y-auto">
+
+        <p
+            class="
+                px-3
+                mb-3
+                text-[10px]
+                font-bold
+                uppercase
+                tracking-[.18em]
+                text-slate-600
+            "
+        >
+            Vue générale
+        </p>
+
+
+        <a
+            href="{% url 'admin_dashboard' %}"
+            class="
+                group
+                flex
+                items-center
+                gap-3
+                px-4
+                py-3
+                rounded-xl
+                bg-purple/10
+                border
+                border-purple/20
+                text-white
+                mb-2
+            "
+        >
+            <span class="text-purple">▣</span>
+
+            <span class="text-sm font-medium">
+                Dashboard
+            </span>
+        </a>
+
+
+        <a
+            href="{% url 'admin_orders' %}"
+            class="
+                group
+                flex
+                items-center
+                justify-between
+                px-4
+                py-3
+                rounded-xl
+                text-slate-400
+                hover:text-white
+                hover:bg-white/[0.04]
+                transition
+            "
+        >
+
+            <span class="flex items-center gap-3">
+                <span>◫</span>
+                <span class="text-sm">Commandes</span>
+            </span>
+
+            {% if pending_orders %}
+                <span
+                    class="
+                        min-w-6
+                        h-6
+                        px-2
+                        rounded-full
+                        bg-amber-500/10
+                        text-amber-400
+                        text-xs
+                        flex
+                        items-center
+                        justify-center
+                    "
+                >
+                    {{ pending_orders }}
+                </span>
+            {% endif %}
+
+        </a>
+
+
+        <p
+            class="
+                px-3
+                mt-7
+                mb-3
+                text-[10px]
+                font-bold
+                uppercase
+                tracking-[.18em]
+                text-slate-600
+            "
+        >
+            Gestion
+        </p>
+
+
+        <a
+            href="/admin/auth/user/"
+            class="
+                flex
+                items-center
+                gap-3
+                px-4
+                py-3
+                rounded-xl
+                text-slate-400
+                hover:text-white
+                hover:bg-white/[0.04]
+                transition
+            "
+        >
+            <span>♙</span>
+            <span class="text-sm">Utilisateurs</span>
+        </a>
+
+
+        <a
+            href="{% url 'admin_trainers' %}"
+            class="
+                flex
+                items-center
+                gap-3
+                px-4
+                py-3
+                rounded-xl
+                text-slate-400
+                hover:text-white
+                hover:bg-white/[0.04]
+                transition
+            "
+        >
+            <span>◆</span>
+            <span class="text-sm">Formateurs</span>
+        </a>
+
+
+        <!-- NOUVEAU : CANDIDATURES VENDEURS -->
+
+        <a
+            href="/admin/accounts/sellerapplication/"
+            class="
+                flex
+                items-center
+                justify-between
+                px-4
+                py-3
+                rounded-xl
+                text-slate-400
+                hover:text-white
+                hover:bg-white/[0.04]
+                transition
+            "
+        >
+
+            <span class="flex items-center gap-3">
+
+                <span>♢</span>
+
+                <span class="text-sm">
+                    Candidatures vendeurs
+                </span>
+
+            </span>
+
+            {% if pending_seller_applications %}
+                <span
+                    class="
+                        min-w-6
+                        h-6
+                        px-2
+                        rounded-full
+                        bg-amber-500/10
+                        text-amber-400
+                        text-xs
+                        flex
+                        items-center
+                        justify-center
+                    "
+                >
+                    {{ pending_seller_applications }}
+                </span>
+            {% endif %}
+
+        </a>
+
+
+        <a
+            href="/admin/courses/course/"
+            class="
+                flex
+                items-center
+                gap-3
+                px-4
+                py-3
+                rounded-xl
+                text-slate-400
+                hover:text-white
+                hover:bg-white/[0.04]
+                transition
+            "
+        >
+            <span>▤</span>
+            <span class="text-sm">Formations</span>
+        </a>
+
+
+        <a
+            href="/admin/products/product/"
+            class="
+                flex
+                items-center
+                gap-3
+                px-4
+                py-3
+                rounded-xl
+                text-slate-400
+                hover:text-white
+                hover:bg-white/[0.04]
+                transition
+            "
+        >
+            <span>◇</span>
+            <span class="text-sm">Produits</span>
+        </a>
+
+
+        <a
+            href="{% url 'admin_orders' %}"
+            class="
+                flex
+                items-center
+                gap-3
+                px-4
+                py-3
+                rounded-xl
+                text-slate-400
+                hover:text-white
+                hover:bg-white/[0.04]
+                transition
+            "
+        >
+            <span>◫</span>
+            <span class="text-sm">Commandes</span>
+        </a>
+
+
+        <a
+            href="/admin/orders/coursepayment/"
+            class="
+                flex
+                items-center
+                gap-3
+                px-4
+                py-3
+                rounded-xl
+                text-slate-400
+                hover:text-white
+                hover:bg-white/[0.04]
+                transition
+            "
+        >
+            <span>◈</span>
+            <span class="text-sm">Paiements</span>
+        </a>
+
+
+        <a
+            href="/admin/accounts/withdrawalrequest/"
+            class="
+                flex
+                items-center
+                gap-3
+                px-4
+                py-3
+                rounded-xl
+                text-slate-400
+                hover:text-white
+                hover:bg-white/[0.04]
+                transition
+            "
+        >
+            <span>↗️</span>
+            <span class="text-sm">Retraits</span>
+        </a>
+
+    </nav>
+
+
+    <!-- FOOTER SIDEBAR -->
+
+    <div class="p-4 border-t border-white/10">
+
+        <a
+            href="{% url 'home' %}"
+            class="
+                flex
+                items-center
+                justify-center
+                gap-2
+                w-full
+                py-3
+                rounded-xl
+                bg-white/[0.035]
+                border
+                border-white/[0.07]
+                text-slate-400
+                hover:text-white
+                hover:border-white/15
+                transition
+                text-sm
+            "
+        >
+            ← Retour au site
+        </a>
+
+    </div>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="lg:ml-[280px] min-h-screen">
+
+
+    <!-- HEADER -->
+
+    <header
+        class="
+            h-20
+            px-5
+            sm:px-8
+            lg:px-10
+            flex
+            items-center
+            justify-between
+            border-b
+            border-white/[0.07]
+            bg-night/80
+            backdrop-blur-xl
+            sticky
+            top-0
+            z-30
+        "
+    >
+
+        <div class="flex items-center gap-4">
+
+            <button
+                id="adminMenuButton"
+                class="
+                    lg:hidden
+                    w-10
+                    h-10
+                    rounded-xl
+                    bg-white/[0.04]
+                    border
+                    border-white/[0.08]
+                    text-slate-300
+                "
+            >
+                ☰
+            </button>
+
+            <div>
+
+                <p class="text-xs text-slate-500">
+                    Administration
+                </p>
+
+                <h1 class="text-lg sm:text-xl font-bold">
+                    Vue d'ensemble
+                </h1>
+
+            </div>
+
+        </div>
+
+
+        <div class="flex items-center gap-3">
+
+            <div
+                class="
+                    hidden
+                    sm:flex
+                    items-center
+                    gap-2
+                    px-4
+                    py-2
+                    rounded-full
+                    bg-emerald-500/10
+                    border
+                    border-emerald-500/20
+                    text-emerald-400
+                    text-xs
+                "
+            >
+                <span
+                    class="w-2 h-2 rounded-full bg-emerald-400"
+                ></span>
+
+                Système actif
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- CONTENT -->
+
+    <div class="p-5 sm:p-8 lg:p-10">
+
+
+        <!-- INTRO -->
+
+        <section class="mb-8">
+
+            <p
+                class="
+                    text-xs
+                    uppercase
+                    tracking-[.18em]
+                    text-purple
+                    font-bold
+                    mb-3
+                "
+            >
+                FormaShop Control Center
+            </p>
+
+            <h2
+                class="
+                    text-3xl
+                    sm:text-4xl
+                    lg:text-5xl
+                    font-black
+                    tracking-tight
+                "
+            >
+                Bonjour,
+                <span class="text-purple">
+                    {{ request.user.username }}
+                </span>
+            </h2>
+
+            <p class="mt-3 text-slate-500 max-w-2xl">
+                Gérez les utilisateurs, formations, produits,
+                commandes, paiements et activités de FormaShop
+                depuis un seul espace.
+            </p>
+
+        </section>
+
+
+
+        <!-- STATISTICS -->
+
+        <section
+            class="
+                grid
+                grid-cols-1
+                sm:grid-cols-2
+                xl:grid-cols-4
+                gap-4
+                mb-8
+            "
+        >
+
+            <!-- USERS -->
+
+            <div
+                class="
+                    group
+                    rounded-2xl
+                    p-5
+                    bg-panel
+                    border
+                    border-white/[0.07]
+                    hover:border-purple/30
+                    transition
+                    shadow-premium
+                "
+            >
+
+                <div class="flex justify-between items-start">
+
+                    <div>
+
+                        <p class="text-sm text-slate-500">
+                            Utilisateurs
+                        </p>
+
+                        <p class="mt-2 text-3xl font-black">
+                            {{ total_users }}
+                        </p>
+
+                    </div>
+
+                    <div
+                        class="
+                            w-11
+                            h-11
+                            rounded-xl
+                            bg-blue-500/10
+                            text-blue-400
+                            flex
+                            items-center
+                            justify-center
+                        "
+                    >
+                        ♙
+                    </div>
+
+                </div>
+
+                <p class="mt-4 text-xs text-slate-600">
+                    Comptes enregistrés
+                </p>
+
+            </div>
+
+
+
+            <!-- TRAINERS -->
+
+            <div
+                class="
+                    group
+                    rounded-2xl
+                    p-5
+                    bg-panel
+                    border
+                    border-white/[0.07]
+                    hover:border-purple/30
+                    transition
+                    shadow-premium
+                "
+            >
+
+                <div class="flex justify-between items-start">
+
+                    <div>
+
+                        <p class="text-sm text-slate-500">
+                            Formateurs
+                        </p>
+
+                        <p class="mt-2 text-3xl font-black">
+                            {{ total_trainers }}
+                        </p>
+
+                    </div>
+
+                    <div
+                        class="
+                            w-11
+                            h-11
+                            rounded-xl
+                            bg-purple/10
+                            text-purple
+                            flex
+                            items-center
+                            justify-center
+                        "
+                    >
+                        ◆
+                    </div>
+
+                </div>
+
+                <p class="mt-4 text-xs text-slate-600">
+                    Formateurs enregistrés
+                </p>
+
+            </div>
+
+
+
+            <!-- COURSES -->
+
+            <div
+                class="
+                    group
+                    rounded-2xl
+                    p-5
+                    bg-panel
+                    border
+                    border-white/[0.07]
+                    hover:border-purple/30
+                    transition
+                    shadow-premium
+                "
+            >
+
+                <div class="flex justify-between items-start">
+
+                    <div>
+
+                        <p class="text-sm text-slate-500">
+                            Formations
+                        </p>
+
+                        <p class="mt-2 text-3xl font-black">
+                            {{ total_courses }}
+                        </p>
+
+                    </div>
+
+                    <div
+                        class="
+                            w-11
+                            h-11
+                            rounded-xl
+                            bg-emerald-500/10
+                            text-emerald-400
+                            flex
+                            items-center
+                            justify-center
+                        "
+                    >
+                        ▤
+                    </div>
+
+                </div>
+
+                <p class="mt-4 text-xs text-slate-600">
+                    Formations disponibles
+                </p>
+
+            </div>
+
+
+
+            <!-- PRODUCTS -->
+
+            <div
+                class="
+                    group
+                    rounded-2xl
+                    p-5
+                    bg-panel
+                    border
+                    border-white/[0.07]
+                    hover:border-purple/30
+                    transition
+                    shadow-premium
+                "
+            >
+
+                <div class="flex justify-between items-start">
+
+                    <div>
+
+                        <p class="text-sm text-slate-500">
+                            Produits
+                        </p>
+
+                        <p class="mt-2 text-3xl font-black">
+                            {{ total_products }}
+                        </p>
+
+                    </div>
+
+                    <div
+                        class="
+                            w-11
+                            h-11
+                            rounded-xl
+                            bg-amber-500/10
+                            text-amber-400
+                            flex
+                            items-center
+                            justify-center
+                        "
+                    >
+                        ◇
+                    </div>
+
+                </div>
+
+                <p class="mt-4 text-xs text-slate-600">
+                    Produits disponibles
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CANDIDATURES VENDEURS
+        ================================================= -->
+
+        <section
+            class="
+                mb-8
+                rounded-2xl
+                bg-panel
+                border
+                border-white/[0.07]
+                overflow-hidden
+                shadow-premium
+            "
+        >
+
+            <div
+                class="
+                    px-6
+                    py-5
+                    border-b
+                    border-white/[0.07]
+                    flex
+                    flex-col
+                    sm:flex-row
+                    sm:items-center
+                    sm:justify-between
+                    gap-4
+                "
+            >
+
+                <div>
+
+                    <div class="flex items-center gap-3">
+
+                        <p class="text-lg font-bold">
+                            Candidatures vendeurs
+                        </p>
+
+                        {% if pending_seller_applications %}
+                            <span
+                                class="
+                                    px-2.5
+                                    py-1
+                                    rounded-full
+                                    bg-amber-500/10
+                                    border
+                                    border-amber-500/20
+                                    text-amber-400
+                                    text-[11px]
+                                    font-bold
+                                "
+                            >
+                                {{ pending_seller_applications }} en attente
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                    <p class="text-xs text-slate-600 mt-1">
+                        Demandes pour devenir vendeur sur FormaShop.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="/admin/accounts/sellerapplication/"
+                    class="
+                        inline-flex
+                        items-center
+                        justify-center
+                        px-4
+                        py-2.5
+                        rounded-xl
+                        bg-purple/10
+                        border
+                        border-purple/20
+                        text-purple
+                        hover:bg-purple
+                        hover:text-white
+                        transition
+                        text-xs
+                        font-semibold
+                    "
+                >
+                    Gérer les candidatures →
+                </a>
+
+            </div>
+
+
+            <div class="divide-y divide-white/[0.05]">
+
+                {% for application in pending_seller_application_list %}
+
+                    <div
+                        class="
+                            p-5
+                            flex
+                            flex-col
+                            md:flex-row
+                            md:items-center
+                            md:justify-between
+                            gap-5
+                            hover:bg-white/[0.02]
+                            transition
+                        "
+                    >
+
+                        <div class="flex items-center gap-4">
+
+                            <div
+                                class="
+                                    w-12
+                                    h-12
+                                    rounded-xl
+                                    bg-gradient-to-br
+                                    from-purple
+                                    to-purple2
+                                    flex
+                                    items-center
+                                    justify-center
+                                    font-bold
+                                    shadow-lg
+                                    shadow-purple/20
+                                "
+                            >
+                                {{ application.user.username|first|upper }}
+                            </div>
+
+                            <div>
+
+                                <p class="font-semibold">
+                                    {{ application.full_name }}
+                                </p>
+
+                                <p class="text-xs text-slate-500 mt-1">
+                                    @{{ application.user.username }}
+                                </p>
+
+                                <p class="text-xs text-slate-600 mt-1">
+                                    {{ application.activity }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="
+                                flex
+                                flex-col
+                                sm:flex-row
+                                sm:items-center
+                                gap-3
+                            "
+                        >
+
+                            <span
+                                class="
+                                    px-3
+                                    py-1.5
+                                    rounded-full
+                                    bg-amber-500/10
+                                    border
+                                    border-amber-500/20
+                                    text-amber-400
+                                    text-[11px]
+                                    font-semibold
+                                    text-center
+                                "
+                            >
+                                En attente
+                            </span>
+
+
+                            <a
+                                href="/admin/accounts/sellerapplication/{{ application.id }}/change/"
+                                class="
+                                    inline-flex
+                                    items-center
+                                    justify-center
+                                    px-4
+                                    py-2.5
+                                    rounded-xl
+                                    bg-white/[0.05]
+                                    border
+                                    border-white/[0.08]
+                                    text-xs
+                                    font-semibold
+                                    hover:bg-purple
+                                    hover:border-purple
+                                    transition
+                                "
+                            >
+                                Examiner
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="p-10 text-center">
+
+                        <div
+                            class="
+                                mx-auto
+                                w-14
+                                h-14
+                                rounded-2xl
+                                bg-emerald-500/10
+                                border
+                                border-emerald-500/20
+                                flex
+                                items-center
+                                justify-center
+                                text-emerald-400
+                                text-2xl
+                                mb-4
+                            "
+                        >
+                            ✓
+                        </div>
+
+                        <p class="font-semibold">
+                            Aucune candidature vendeur en attente
+                        </p>
+
+                        <p class="text-sm text-slate-600 mt-2">
+                            Toutes les demandes de vendeurs ont été traitées.
+                        </p>
+
+                        <a
+                            href="/admin/accounts/sellerapplication/"
+                            class="
+                                inline-flex
+                                mt-5
+                                px-4
+                                py-2.5
+                                rounded-xl
+                                bg-white/[0.04]
+                                border
+                                border-white/[0.08]
+                                text-xs
+                                font-semibold
+                                text-slate-400
+                                hover:text-white
+                                hover:border-purple/30
+                                transition
+                            "
+                        >
+                            Voir toutes les candidatures
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+<!-- ========================================================= -->
+<!-- VENDEURS PREMIUM -->
+<!-- ========================================================= -->
+
+<section class="premium-dashboard-card">
+
+    <div class="premium-header">
+
+        <div class="premium-title-area">
+
+            <span class="premium-kicker">
+                Vendeurs Premium
+            </span>
+
+            <h2 class="premium-title">
+                Abonnements Premium
+            </h2>
+
+            <p class="premium-description">
+                Vérifiez et validez les demandes de passage au statut Premium.
+            </p>
+
+        </div>
+
+        {% if pending_premium_subscriptions %}
+            <div class="premium-count">
+                <span class="premium-count-dot"></span>
+                {{ pending_premium_subscriptions }} en attente
+            </div>
+        {% endif %}
+
+    </div>
+
+
+    {% if pending_premium_subscription_list %}
+
+        {% for subscription in pending_premium_subscription_list %}
+
+            <div class="premium-request">
+
+                <div class="premium-user">
+
+                    <div class="premium-avatar">
+                        {{ subscription.seller.username|first|upper }}
+                    </div>
+
+                    <div class="premium-user-info">
+
+                        <h3 class="premium-username">
+                            {{ subscription.seller.username }}
+                        </h3>
+
+                        <p class="premium-request-label">
+                            Demande d'abonnement
+                            <span class="premium-badge">
+                                PREMIUM
+                            </span>
+                        </p>
+
+                        <div class="premium-details">
+
+                            <span class="premium-detail premium-amount">
+                                💰 {{ subscription.amount }} FCFA
+                            </span>
+
+                            <span class="premium-detail">
+                                📱 {{ subscription.phone_number }}
+                            </span>
+
+                            <span class="premium-detail">
+                                {% if subscription.method == "mtn" %}
+                                    🟡 MTN Mobile Money
+                                {% else %}
+                                    🟠 Orange Money
+                                {% endif %}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="premium-action">
+
+                    <a
+                        href="/admin/accounts/sellersubscription/{{ subscription.id }}/change/"
+                        class="premium-verify-btn"
+                    >
+                        Vérifier →
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+        <a
+            href="/admin/accounts/sellersubscription/"
+            class="premium-view-all"
+        >
+            Voir tous les abonnements Premium →
+        </a>
+
+    {% else %}
+
+        <div class="premium-empty">
+
+            <div class="premium-empty-icon">
+                ✓
+            </div>
+
+            <h3>
+                Aucun abonnement Premium en attente
+            </h3>
+
+            <p>
+                Toutes les demandes Premium ont été traitées.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+        <!-- TWO COLUMNS -->
+
+        <section
+            class="
+                grid
+                grid-cols-1
+                xl:grid-cols-3
+                gap-6
+            "
+        >
+
+
+            <!-- FORMATEUR APPLICATIONS -->
+
+            <div
+                class="
+                    xl:col-span-2
+                    rounded-2xl
+                    bg-panel
+                    border
+                    border-white/[0.07]
+                    overflow-hidden
+                "
+            >
+
+                <div
+                    class="
+                        px-6
+                        py-5
+                        border-b
+                        border-white/[0.07]
+                        flex
+                        items-center
+                        justify-between
+                    "
+                >
+
+                    <div>
+
+                        <p class="text-lg font-bold">
+                            Candidatures formateurs
+                        </p>
+
+                        <p class="text-xs text-slate-600 mt-1">
+                            Demandes nécessitant une décision
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="{% url 'admin_trainers' %}"
+                        class="
+                            text-xs
+                            text-purple
+                            hover:text-white
+                            transition
+                        "
+                    >
+                        Tout voir →
+                    </a>
+
+                </div>
+
+
+                <div class="divide-y divide-white/[0.05]">
+
+                    {% for application in pending_applications %}
+
+                        <div
+                            class="
+                                p-5
+                                flex
+                                flex-col
+                                sm:flex-row
+                                sm:items-center
+                                justify-between
+                                gap-4
+                                hover:bg-white/[0.02]
+                                transition
+                            "
+                        >
+
+                            <div class="flex items-center gap-4">
+
+                                <div
+                                    class="
+                                        w-11
+                                        h-11
+                                        rounded-xl
+                                        bg-purple/10
+                                        border
+                                        border-purple/20
+                                        flex
+                                        items-center
+                                        justify-center
+                                        text-purple
+                                        font-bold
+                                    "
+                                >
+                                    {{ application.full_name|first|upper }}
+                                </div>
+
+                                <div>
+
+                                    <p class="font-semibold">
+                                        {{ application.full_name }}
+                                    </p>
+
+                                    <p class="text-xs text-slate-500 mt-1">
+                                        {{ application.user.username }}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="flex items-center gap-3">
+
+                                <span
+                                    class="
+                                        px-3
+                                        py-1.5
+                                        rounded-full
+                                        bg-amber-500/10
+                                        border
+                                        border-amber-500/20
+                                        text-amber-400
+                                        text-[11px]
+                                        font-semibold
+                                    "
+                                >
+                                    En attente
+                                </span>
+
+
+                                <a
+                                    href="{% url 'admin_trainer_detail' application.id %}"
+                                    class="
+                                        px-4
+                                        py-2
+                                        rounded-xl
+                                        bg-white/[0.05]
+                                        border
+                                        border-white/[0.08]
+                                        text-xs
+                                        font-semibold
+                                        hover:bg-purple
+                                        hover:border-purple
+                                        transition
+                                    "
+                                >
+                                    Examiner
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        <div class="p-10 text-center">
+
+                            <div
+                                class="
+                                    mx-auto
+                                    w-12
+                                    h-12
+                                    rounded-full
+                                    bg-emerald-500/10
+                                    flex
+                                    items-center
+                                    justify-center
+                                    text-emerald-400
+                                    text-xl
+                                    mb-4
+                                "
+                            >
+                                ✓
+                            </div>
+
+                            <p class="font-semibold">
+                                Aucune candidature en attente
+                            </p>
+
+                            <p class="text-sm text-slate-600 mt-2">
+                                Toutes les candidatures ont été traitées.
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ACTIVITY -->
+
+            <div
+                class="
+                    rounded-2xl
+                    bg-panel
+                    border
+                    border-white/[0.07]
+                    overflow-hidden
+                "
+            >
+
+                <div class="px-6 py-5 border-b border-white/[0.07]">
+
+                    <p class="text-lg font-bold">
+                        Activité
+                    </p>
+
+                    <p class="text-xs text-slate-600 mt-1">
+                        État actuel de la plateforme
+                    </p>
+
+                </div>
+
+
+                <div class="p-5 space-y-3">
+
+                    <a
+                        href="{% url 'admin_orders' %}"
+                        class="
+                            block
+                            p-4
+                            rounded-xl
+                            bg-white/[0.025]
+                            border
+                            border-white/[0.05]
+                            hover:border-amber-500/20
+                            hover:bg-amber-500/[0.03]
+                            transition
+                        "
+                    >
+
+                        <div class="flex justify-between">
+
+                            <span class="text-sm text-slate-400">
+                                Commandes en attente
+                            </span>
+
+                            <strong class="text-amber-400">
+                                {{ pending_orders }}
+                            </strong>
+
+                        </div>
+
+                        <p class="text-[11px] text-slate-600 mt-2">
+                            Commandes nécessitant une vérification
+                        </p>
+
+                    </a>
+
+
+                    <a
+                        href="/admin/orders/coursepayment/"
+                        class="
+                            block
+                            p-4
+                            rounded-xl
+                            bg-white/[0.025]
+                            border
+                            border-white/[0.05]
+                            hover:border-purple/20
+                            hover:bg-purple/[0.03]
+                            transition
+                        "
+                    >
+
+                        <div class="flex justify-between">
+
+                            <span class="text-sm text-slate-400">
+                                Paiements formations
+                            </span>
+
+                            <strong class="text-purple">
+                                {{ pending_course_payments }}
+                            </strong>
+
+                        </div>
+
+                        <p class="text-[11px] text-slate-600 mt-2">
+                            Paiements en attente de traitement
+                        </p>
+
+                    </a>
+
+
+                    <a
+                        href="{% url 'admin_orders' %}"
+                        class="
+                            block
+                            p-4
+                            rounded-xl
+                            bg-white/[0.025]
+                            border
+                            border-white/[0.05]
+                            hover:border-emerald-500/20
+                            hover:bg-emerald-500/[0.03]
+                            transition
+                        "
+                    >
+
+                        <div class="flex justify-between">
+
+                            <span class="text-sm text-slate-400">
+                                Total commandes
+                            </span>
+
+                            <strong class="text-emerald-400">
+                                {{ total_orders }}
+                            </strong>
+
+                        </div>
+
+                        <p class="text-[11px] text-slate-600 mt-2">
+                            Toutes les commandes enregistrées
+                        </p>
+
+                    </a>
+
+
+                    <!-- NOUVEAU : ACTIVITÉ VENDEURS -->
+
+                    <a
+                        href="/admin/accounts/sellerapplication/"
+                        class="
+                            block
+                            p-4
+                            rounded-xl
+                            bg-white/[0.025]
+                            border
+                            border-white/[0.05]
+                            hover:border-purple/20
+                            hover:bg-purple/[0.03]
+                            transition
+                        "
+                    >
+
+                        <div class="flex justify-between">
+
+                            <span class="text-sm text-slate-400">
+                                Candidatures vendeurs
+                            </span>
+
+                            <strong class="text-purple">
+                                {{ pending_seller_applications }}
+                            </strong>
+
+                        </div>
+
+                        <p class="text-[11px] text-slate-600 mt-2">
+                            Demandes actuellement en attente
+                        </p>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+
+        <div
+            class="
+                mt-10
+                pt-6
+                border-t
+                border-white/[0.06]
+                flex
+                flex-col
+                sm:flex-row
+                justify-between
+                gap-3
+                text-xs
+                text-slate-600
+            "
+        >
+
+            <span>
+                FormaShop Administration
+            </span>
+
+            <span>
+                Espace sécurisé
+            </span>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<script>
+
+const menuButton =
+    document.getElementById("adminMenuButton");
+
+const sidebar =
+    document.getElementById("adminSidebar");
+
+const overlay =
+    document.getElementById("adminOverlay");
+
+
+function openAdminMenu() {
+
+    sidebar.classList.remove("-translate-x-full");
+
+    overlay.classList.remove("hidden");
+
+}
+
+
+function closeAdminMenu() {
+
+    sidebar.classList.add("-translate-x-full");
+
+    overlay.classList.add("hidden");
+
+}
+
+
+if (menuButton) {
+
+    menuButton.addEventListener(
+        "click",
+        openAdminMenu
+    );
+
+}
+
+
+if (overlay) {
+
+    overlay.addEventListener(
+        "click",
+        closeAdminMenu
+    );
+
+}
+
+
+window.addEventListener(
+    "resize",
+    function () {
+
+        if (window.innerWidth >= 1024) {
+
+            overlay.classList.add("hidden");
+
+            sidebar.classList.remove(
+                "-translate-x-full"
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>

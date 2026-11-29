@@ -1,0 +1,2711 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color"
+          content="#0a0d1c">
+
+    <title>
+        {% block title %}FormaShop{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+ <link rel="manifest" href="{% static 'manifest.json' %}">
+<link rel="apple-touch-icon" href="{% static 'pwa/icon-192.png' %}">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FormaShop">
+<meta name="mobile-web-app-capable" content="yes">
+<!--    <link rel="stylesheet"-->
+<!--          href="{% static 'accounts/css/account.css' %}">-->
+
+    {% block extra_css %}
+    {% endblock %}
+</head>
+
+<body>
+
+<div class="site-wrapper">
+
+<!-- =====================================================
+     NAVBAR
+====================================================== -->
+
+<header class="navbar">
+
+    <!-- LOGO -->
+
+    <a href="{% url 'home' %}"
+       class="logo">
+        Forma<span>Shop</span>
+    </a>
+
+
+    <!-- =================================================
+         DESKTOP NAVIGATION
+    ================================================== -->
+
+    <nav class="desktop-navigation"
+         id="mainNavigation">
+
+        <a href="{% url 'home' %}">
+            Accueil
+        </a>
+
+        <a href="{% url 'course_list' %}">
+            Formations
+        </a>
+
+        <a href="{% url 'product_list' %}">
+            Produits
+        </a>
+
+        <a href="{% url 'document_list' %}">
+            Documents
+        </a>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'my_courses' %}">
+                Mes formations
+            </a>
+
+            <a href="{% url 'dashboard' %}"
+               class="dashboard-button">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <rect x="3" y="3"
+                          width="7" height="7"
+                          rx="1.5"/>
+                    <rect x="14" y="3"
+                          width="7" height="7"
+                          rx="1.5"/>
+                    <rect x="3" y="14"
+                          width="7" height="7"
+                          rx="1.5"/>
+                    <rect x="14" y="14"
+                          width="7" height="7"
+                          rx="1.5"/>
+                </svg>
+
+                Dashboard
+
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+
+    <!-- =================================================
+         ACTIONS DESKTOP
+    ================================================== -->
+
+    <div class="nav-actions">
+
+        <!-- PANIER -->
+
+        <a href="{% url 'cart' %}"
+           class="cart-button">
+
+            <svg viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+                <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 8H7"/>
+                <circle cx="10" cy="20" r="1.2"/>
+                <circle cx="18" cy="20" r="1.2"/>
+
+            </svg>
+
+            <span>Panier</span>
+
+        </a>
+
+
+        {% if user.is_authenticated %}
+
+            <!-- PROFIL -->
+
+            <a href="{% url 'profile' %}"
+               class="profile-button">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <circle cx="12"
+                            cy="8"
+                            r="3.5"/>
+
+                    <path d="M5 21c.6-4
+                             2.9-6
+                             7-6s6.4 2
+                             7 6"/>
+
+                </svg>
+
+                <span>Mon profil</span>
+
+            </a>
+
+
+            <!-- DECONNEXION -->
+
+            <a href="{% url 'logout' %}"
+               class="logout-link">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <path d="M10 4H5a2 2 0 0 0-2 2v12
+                             a2 2 0 0 0 2 2h5"/>
+
+                    <path d="M14 8l4 4-4 4"/>
+                    <path d="M18 12H9"/>
+
+                </svg>
+
+                <span>Déconnexion</span>
+
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'login' %}"
+               class="login">
+
+                Connexion
+
+            </a>
+
+            <a href="{% url 'register' %}"
+               class="register">
+
+                Inscription
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =================================================
+         HAMBURGER
+    ================================================== -->
+
+    <button
+        class="mobile-menu-button"
+        id="mobileMenuButton"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+
+
+<!-- =====================================================
+     OVERLAY
+====================================================== -->
+
+<div class="mobile-overlay"
+     id="mobileOverlay">
+</div>
+
+
+<!-- =====================================================
+     MENU MOBILE
+====================================================== -->
+
+<aside class="mobile-menu"
+       id="mobileMenu"
+       aria-hidden="true">
+
+
+    <!-- HEADER -->
+
+    <div class="mobile-menu-header">
+
+        <a href="{% url 'home' %}"
+           class="mobile-logo">
+
+            Forma<span>Shop</span>
+
+        </a>
+
+        <button
+            type="button"
+            class="mobile-close-button"
+            id="mobileCloseButton"
+            aria-label="Fermer le menu">
+
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </div>
+
+
+    {% if user.is_authenticated %}
+
+        <!-- =================================================
+             PROFIL
+        ================================================== -->
+
+        <div class="mobile-user-card">
+
+            <div class="mobile-avatar">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <circle cx="12"
+                            cy="8"
+                            r="3.5"/>
+
+                    <path d="M5 21c.6-4
+                             2.9-6
+                             7-6s6.4 2
+                             7 6"/>
+
+                </svg>
+
+            </div>
+
+            <div>
+
+                <span class="mobile-user-label">
+                    Connecté en tant que
+                </span>
+
+                <strong>
+                    {{ user.username }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =================================================
+         NAVIGATION
+    ================================================== -->
+
+    <nav class="mobile-navigation">
+
+
+        <!-- ACCUEIL -->
+
+        <a href="{% url 'home' %}"
+           class="mobile-nav-link">
+
+            <span class="mobile-nav-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 11.5
+                             12 4l9 7.5"/>
+                    <path d="M5 10v10h14V10"/>
+                    <path d="M9 20v-6h6v6"/>
+                </svg>
+
+            </span>
+
+            <span>Accueil</span>
+
+        </a>
+
+
+        <!-- FORMATIONS -->
+
+        <a href="{% url 'course_list' %}"
+           class="mobile-nav-link">
+
+            <span class="mobile-nav-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 5.5
+                             A2.5 2.5 0 0 1 6.5 3H20v16H6.5
+                             A2.5 2.5 0 0 0 4 21V5.5Z"/>
+                    <path d="M4 18h16"/>
+                </svg>
+
+            </span>
+
+            <span>Formations</span>
+
+        </a>
+
+
+        <!-- PRODUITS -->
+
+        <a href="{% url 'product_list' %}"
+           class="mobile-nav-link">
+
+            <span class="mobile-nav-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 7h16v13H4z"/>
+                    <path d="M8 7V5
+                             a4 4 0 0 1 8 0v2"/>
+                </svg>
+
+            </span>
+
+            <span>Produits</span>
+
+        </a>
+
+
+        <!-- DOCUMENTS -->
+
+        <a href="{% url 'document_list' %}"
+           class="mobile-nav-link">
+
+            <span class="mobile-nav-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 3h9l4 4v14H6z"/>
+                    <path d="M14 3v5h5"/>
+                    <path d="M9 13h6"/>
+                    <path d="M9 17h6"/>
+                </svg>
+
+            </span>
+
+            <span>Documents</span>
+
+        </a>
+
+
+        {% if user.is_authenticated %}
+
+            <div class="mobile-divider"></div>
+
+
+            <!-- DASHBOARD -->
+
+            <a href="{% url 'dashboard' %}"
+               class="mobile-nav-link mobile-dashboard-link">
+
+                <span class="mobile-nav-icon">
+
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3"
+                              width="7" height="7"
+                              rx="1.5"/>
+                        <rect x="14" y="3"
+                              width="7" height="7"
+                              rx="1.5"/>
+                        <rect x="3" y="14"
+                              width="7" height="7"
+                              rx="1.5"/>
+                        <rect x="14" y="14"
+                              width="7" height="7"
+                              rx="1.5"/>
+                    </svg>
+
+                </span>
+
+                <span>Mon Dashboard</span>
+
+                <span class="mobile-arrow">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 12h14"/>
+                        <path d="m13 6 6 6-6 6"/>
+                    </svg>
+                </span>
+
+            </a>
+
+
+            <!-- MES FORMATIONS -->
+
+            <a href="{% url 'my_courses' %}"
+               class="mobile-nav-link">
+
+                <span class="mobile-nav-icon">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 5.5
+                                 A2.5 2.5 0 0 1 6.5 3H20v16H6.5
+                                 A2.5 2.5 0 0 0 4 21V5.5Z"/>
+                        <path d="M4 18h16"/>
+                    </svg>
+
+                </span>
+
+                <span>Mes formations</span>
+
+            </a>
+
+
+            <!-- COMMANDES -->
+
+            <a href="{% url 'my_orders' %}"
+               class="mobile-nav-link">
+
+                <span class="mobile-nav-icon">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 5h16v15H4z"/>
+                        <path d="M8 5V3h8v2"/>
+                        <path d="M8 10h8"/>
+                        <path d="M8 14h5"/>
+                    </svg>
+
+                </span>
+
+                <span>Mes commandes</span>
+
+            </a>
+
+
+            <!-- NOTIFICATIONS -->
+
+            <a href="{% url 'order_notifications' %}"
+               class="mobile-nav-link">
+
+                <span class="mobile-nav-icon">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18 9
+                                 a6 6 0 0 0-12 0
+                                 c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                        <path d="M10 21h4"/>
+                    </svg>
+
+                </span>
+
+                <span>Notifications</span>
+
+            </a>
+
+
+            <!-- PANIER -->
+
+            <a href="{% url 'cart' %}"
+               class="mobile-nav-link">
+
+                <span class="mobile-nav-icon">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 4h2l2.2 10.1
+                                 a2 2 0 0 0 2 1.6h7.8
+                                 a2 2 0 0 0 1.9-1.4L21 8H7"/>
+                        <circle cx="10" cy="20" r="1.2"/>
+                        <circle cx="18" cy="20" r="1.2"/>
+                    </svg>
+
+                </span>
+
+                <span>Mon panier</span>
+
+            </a>
+
+
+            <!-- PROFIL -->
+
+            <a href="{% url 'profile' %}"
+               class="mobile-nav-link">
+
+                <span class="mobile-nav-icon">
+
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12"
+                                cy="8"
+                                r="3.5"/>
+                        <path d="M5 21c.6-4
+                                 2.9-6
+                                 7-6s6.4 2
+                                 7 6"/>
+                    </svg>
+
+                </span>
+
+                <span>Mon profil</span>
+
+            </a>
+
+
+            <!-- =================================================
+                 VENDEUR
+            ================================================== -->
+
+            {% if user.seller_profile %}
+
+                <div class="mobile-divider"></div>
+
+                <div class="mobile-section-title">
+                    ESPACE VENDEUR
+                </div>
+
+
+                <a href="{% url 'my_products' %}"
+                   class="mobile-nav-link">
+
+                    <span class="mobile-nav-icon">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 7h16v13H4z"/>
+                            <path d="M8 7V5
+                                     a4 4 0 0 1 8 0v2"/>
+                        </svg>
+
+                    </span>
+
+                    <span>Mes produits</span>
+
+                </a>
+
+
+                <a href="{% url 'seller_orders' %}"
+                   class="mobile-nav-link">
+
+                    <span class="mobile-nav-icon">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 5h16v15H4z"/>
+                            <path d="M8 5V3h8v2"/>
+                            <path d="M8 10h8"/>
+                            <path d="M8 14h5"/>
+                        </svg>
+
+                    </span>
+
+                    <span>Commandes reçues</span>
+
+                </a>
+
+            {% endif %}
+
+
+            <!-- =================================================
+                 FORMATEUR
+            ================================================== -->
+
+            {% if user.trainer_profile %}
+
+                <div class="mobile-divider"></div>
+
+                <div class="mobile-section-title">
+                    ESPACE FORMATEUR
+                </div>
+
+
+                <a href="{% url 'trainer_dashboard' %}"
+                   class="mobile-nav-link">
+
+                    <span class="mobile-nav-icon">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 10
+                                     12 5l9 5-9 5-9-5Z"/>
+                            <path d="M7 13v4
+                                     c2 2 10 2 10 0v-4"/>
+                            <path d="M21 10v6"/>
+                        </svg>
+
+                    </span>
+
+                    <span>Espace formateur</span>
+
+                </a>
+
+
+                <a href="{% url 'trainer_courses' %}"
+                   class="mobile-nav-link">
+
+                    <span class="mobile-nav-icon">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 5.5
+                                     A2.5 2.5 0 0 1 6.5 3H20v16H6.5
+                                     A2.5 2.5 0 0 0 4 21V5.5Z"/>
+                            <path d="M4 18h16"/>
+                        </svg>
+
+                    </span>
+
+                    <span>Mes formations</span>
+
+                </a>
+
+            {% else %}
+
+                <div class="mobile-divider"></div>
+
+                <a href="{% url 'become_trainer' %}"
+                   class="mobile-nav-link mobile-trainer-link">
+
+                    <span class="mobile-nav-icon">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 5v14"/>
+                            <path d="M5 12h14"/>
+                        </svg>
+
+                    </span>
+
+                    <span>Devenir formateur</span>
+
+                </a>
+
+            {% endif %}
+
+
+            <!-- DECONNEXION -->
+
+            <div class="mobile-divider"></div>
+
+            <a href="{% url 'logout' %}"
+               class="mobile-logout">
+
+                <span class="mobile-logout-left">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10 4H5a2 2 0 0 0-2 2v12
+                                 a2 2 0 0 0 2 2h5"/>
+                        <path d="M14 8l4 4-4 4"/>
+                        <path d="M18 12H9"/>
+                    </svg>
+
+                    Déconnexion
+
+                </span>
+
+                <svg viewBox="0 0 24 24"
+                     class="logout-arrow">
+                    <path d="M5 12h14"/>
+                    <path d="m13 6 6 6-6 6"/>
+                </svg>
+
+            </a>
+
+
+        {% else %}
+
+            <!-- =================================================
+                 NON CONNECTÉ
+            ================================================== -->
+
+            <div class="mobile-divider"></div>
+
+
+            <a href="{% url 'cart' %}"
+               class="mobile-nav-link">
+
+                <span class="mobile-nav-icon">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 4h2l2.2 10.1
+                                 a2 2 0 0 0 2 1.6h7.8
+                                 a2 2 0 0 0 1.9-1.4L21 8H7"/>
+                        <circle cx="10" cy="20" r="1.2"/>
+                        <circle cx="18" cy="20" r="1.2"/>
+                    </svg>
+
+                </span>
+
+                <span>Mon panier</span>
+
+            </a>
+
+
+            <a href="{% url 'login' %}"
+               class="mobile-nav-link">
+
+                <span class="mobile-nav-icon">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M14 8l4 4-4 4"/>
+                        <path d="M18 12H4"/>
+                        <path d="M9 4h8a2 2 0 0 1 2 2v2"/>
+                        <path d="M9 20h8a2 2 0 0 0 2-2v-2"/>
+                    </svg>
+
+                </span>
+
+                <span>Connexion</span>
+
+            </a>
+
+
+            <a href="{% url 'register' %}"
+               class="mobile-register">
+
+                <span>Inscription</span>
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M5 12h14"/>
+                    <path d="m13 6 6 6-6 6"/>
+                </svg>
+
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+</aside>
+
+
+<!-- =====================================================
+     CONTENU
+====================================================== -->
+
+<main class="site-main">
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer class="site-footer">
+
+    <div class="footer-inner">
+
+        <div class="footer-brand">
+
+            <a href="{% url 'home' %}"
+               class="footer-logo">
+
+                Forma<span>Shop</span>
+
+            </a>
+
+            <p>
+                Formations, produits et connaissances
+                accessibles en un seul endroit.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Navigation</h3>
+
+            <a href="{% url 'home' %}">
+                Accueil
+            </a>
+
+            <a href="{% url 'course_list' %}">
+                Formations
+            </a>
+
+            <a href="{% url 'product_list' %}">
+                Produits
+            </a>
+
+            <a href="{% url 'document_list' %}">
+                Documents
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Mon espace</h3>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'dashboard' %}">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'my_orders' %}">
+                    Mes commandes
+                </a>
+
+                <a href="{% url 'profile' %}">
+                    Mon profil
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">
+                    Connexion
+                </a>
+
+                <a href="{% url 'register' %}">
+                    Inscription
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Assistance</h3>
+
+            <a href="{% url 'about' %}">
+                Contact
+            </a>
+
+            <a href="{% url 'terms_of_use' %}">
+                FAQ
+            </a>
+
+            <a href="{% url 'privacy_policy' %}">
+                Conditions
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <span>
+            ©️ {% now "Y" %} FormaShop
+        </span>
+
+        <span>
+            Plateforme de formation et de services
+        </span>
+
+    </div>
+
+</footer>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT MENU MOBILE
+====================================================== -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuButton =
+        document.getElementById("mobileMenuButton");
+
+    const closeButton =
+        document.getElementById("mobileCloseButton");
+
+    const mobileMenu =
+        document.getElementById("mobileMenu");
+
+    const overlay =
+        document.getElementById("mobileOverlay");
+
+
+    if (!menuButton || !mobileMenu || !overlay) {
+        return;
+    }
+
+
+    function openMenu() {
+
+        mobileMenu.classList.add("active");
+        overlay.classList.add("active");
+        menuButton.classList.add("active");
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+        mobileMenu.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+
+        document.body.classList.add(
+            "mobile-menu-open"
+        );
+    }
+
+
+    function closeMenu() {
+
+        mobileMenu.classList.remove("active");
+        overlay.classList.remove("active");
+        menuButton.classList.remove("active");
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        mobileMenu.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        document.body.classList.remove(
+            "mobile-menu-open"
+        );
+    }
+
+
+    menuButton.addEventListener(
+        "click",
+        function () {
+
+            if (
+                mobileMenu.classList.contains("active")
+            ) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+
+        }
+    );
+
+
+    if (closeButton) {
+        closeButton.addEventListener(
+            "click",
+            closeMenu
+        );
+    }
+
+
+    overlay.addEventListener(
+        "click",
+        closeMenu
+    );
+
+
+    mobileMenu
+        .querySelectorAll("a")
+        .forEach(function (link) {
+
+            link.addEventListener(
+                "click",
+                closeMenu
+            );
+
+        });
+
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Escape" &&
+                mobileMenu.classList.contains("active")
+            ) {
+                closeMenu();
+            }
+
+        }
+    );
+
+
+    window.addEventListener(
+        "resize",
+        function () {
+
+            if (window.innerWidth > 900) {
+                closeMenu();
+            }
+
+        }
+    );
+
+});
+</script>
+
+
+<!-- =====================================================
+     STYLE NAVBAR / MENU / FOOTER
+====================================================== -->
+
+<style>
+
+/* =====================================================
+   VARIABLES VISUELLES
+===================================================== */
+
+:root {
+
+    --fs-blue: #4f7cff;
+    --fs-blue-light: #6fa8ff;
+    --fs-violet: #8b5cf6;
+    --fs-violet-light: #a78bfa;
+
+    --fs-gradient:
+        linear-gradient(
+            135deg,
+            #4f7cff 0%,
+            #7256f4 48%,
+            #9a5cff 100%
+        );
+
+    --fs-bg: #080b16;
+    --fs-bg-soft: #0d1222;
+
+    --fs-text: #f5f7ff;
+    --fs-muted: #929bb2;
+
+    --fs-border:
+        rgba(122, 143, 255, .16);
+}
+
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--fs-bg);
+}
+
+.site-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-main {
+    flex: 1 0 auto;
+}
+
+
+/* =====================================================
+   CACHER MOBILE SUR DESKTOP
+===================================================== */
+
+.mobile-menu-button,
+.mobile-menu,
+.mobile-overlay {
+    display: none;
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.navbar {
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    min-height: 72px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 5%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,11,22,.96),
+            rgba(14,15,35,.94),
+            rgba(9,12,27,.96)
+        );
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border-bottom:
+        1px solid rgba(121, 142, 255, .14);
+
+    box-shadow:
+        0 8px 35px rgba(0,0,0,.18);
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo {
+
+    margin-right: 45px;
+
+    color: #ffffff;
+
+    font-size: 1.45rem;
+    font-weight: 900;
+
+    letter-spacing: -.04em;
+
+    text-decoration: none;
+}
+
+.logo span,
+.mobile-logo span,
+.footer-logo span {
+
+    background:
+        linear-gradient(
+            135deg,
+            #63a1ff,
+            #8b5cf6,
+            #b16cff
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* =====================================================
+   DESKTOP NAVIGATION
+===================================================== */
+
+.desktop-navigation {
+
+    display: flex;
+    align-items: center;
+
+    gap: 25px;
+
+    flex: 1;
+}
+
+.desktop-navigation a {
+
+    position: relative;
+
+    color: #9ca7bd;
+
+    font-size: .83rem;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        color .2s ease,
+        transform .2s ease;
+}
+
+.desktop-navigation a:hover {
+
+    color: #ffffff;
+
+    transform:
+        translateY(-1px);
+}
+
+.desktop-navigation a::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -8px;
+
+    width: 0;
+    height: 2px;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--fs-blue),
+            var(--fs-violet)
+        );
+
+    transition:
+        width .25s ease;
+}
+
+.desktop-navigation a:hover::after {
+    width: 100%;
+}
+
+
+/* =====================================================
+   DASHBOARD DESKTOP
+===================================================== */
+
+.desktop-navigation .dashboard-button {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 15px;
+
+    border-radius: 11px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #477dff,
+            #7255f3,
+            #965cf7
+        );
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+        0 8px 28px rgba(89,92,240,.28);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.desktop-navigation .dashboard-button:hover {
+
+    color: #ffffff;
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 12px 32px rgba(89,92,240,.40);
+}
+
+.desktop-navigation .dashboard-button::after {
+    display: none;
+}
+
+.dashboard-button svg {
+
+    width: 15px;
+    height: 15px;
+
+    fill: none;
+    stroke: currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* =====================================================
+   ACTIONS DESKTOP
+===================================================== */
+
+.nav-actions {
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+}
+
+.nav-actions a {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 9px 12px;
+
+    border-radius: 10px;
+
+    color: #a7b0c4;
+
+    font-size: .78rem;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        all .2s ease;
+}
+
+.nav-actions a:hover {
+
+    color: #ffffff;
+
+    background:
+        rgba(110,130,255,.09);
+}
+
+
+/* =====================================================
+   ICONES DES ACTIONS
+===================================================== */
+
+.nav-actions svg {
+
+    width: 16px;
+    height: 16px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* =====================================================
+   PANIER
+===================================================== */
+
+.nav-actions .cart-button {
+
+    color: #b5c7ff;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(75,124,255,.13),
+            rgba(130,85,246,.11)
+        );
+
+    border:
+        1px solid rgba(92,125,255,.16);
+}
+
+.nav-actions .cart-button:hover {
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(75,124,255,.22),
+            rgba(130,85,246,.20)
+        );
+}
+
+
+/* =====================================================
+   PROFIL
+===================================================== */
+
+.nav-actions .profile-button {
+
+    color: #c4b8ff;
+
+    background:
+        rgba(139,92,246,.08);
+
+    border:
+        1px solid rgba(139,92,246,.12);
+}
+
+
+/* =====================================================
+   INSCRIPTION
+===================================================== */
+
+.nav-actions .register {
+
+    color: #ffffff;
+
+    background:
+        var(--fs-gradient);
+
+    box-shadow:
+        0 7px 22px rgba(101,82,239,.25);
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.site-footer {
+
+    flex: 0 0 auto;
+
+    margin-top: 45px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #0d1221 0%,
+            #080b15 100%
+        );
+
+    border-top:
+        1px solid rgba(105,126,255,.12);
+}
+
+.footer-inner {
+
+    width: min(1180px, 90%);
+
+    margin: 0 auto;
+
+    padding: 32px 0 24px;
+
+    display: grid;
+
+    grid-template-columns:
+        1.6fr
+        1fr
+        1fr
+        1fr;
+
+    gap: 35px;
+}
+
+.footer-brand {
+    max-width: 310px;
+}
+
+.footer-logo {
+
+    display: inline-block;
+
+    margin-bottom: 9px;
+
+    color: #ffffff;
+
+    font-size: 1.25rem;
+    font-weight: 900;
+
+    text-decoration: none;
+}
+
+.footer-brand p {
+
+    margin: 0;
+
+    color: #707b93;
+
+    font-size: .76rem;
+
+    line-height: 1.6;
+}
+
+.footer-column {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.footer-column h3 {
+
+    margin: 0 0 6px;
+
+    color: #ffffff;
+
+    font-size: .76rem;
+    font-weight: 800;
+}
+
+.footer-column a {
+
+    color: #737e96;
+
+    font-size: .73rem;
+
+    text-decoration: none;
+
+    transition:
+        color .2s ease,
+        transform .2s ease;
+}
+
+.footer-column a:hover {
+
+    color: #a78bfa;
+
+    transform:
+        translateX(2px);
+}
+
+.footer-bottom {
+
+    width: min(1180px, 90%);
+
+    margin: 0 auto;
+
+    padding: 13px 0 15px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    border-top:
+        1px solid rgba(255,255,255,.055);
+
+    color: #59647b;
+
+    font-size: .65rem;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .navbar {
+
+        min-height: 66px;
+
+        padding: 0 18px;
+
+        justify-content: space-between;
+    }
+
+
+    .logo {
+
+        margin-right: 0;
+
+        font-size: 1.3rem;
+    }
+
+
+    .desktop-navigation,
+    .nav-actions {
+        display: none;
+    }
+
+
+    /* =================================================
+       HAMBURGER
+    ================================================== */
+
+    .mobile-menu-button {
+
+        position: relative;
+
+        width: 44px;
+        height: 44px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 5px;
+
+        border:
+            1px solid rgba(110,130,255,.20);
+
+        border-radius: 13px;
+
+        background:
+            linear-gradient(
+                135deg,
+                rgba(71,125,255,.12),
+                rgba(139,92,246,.12)
+            );
+
+        cursor: pointer;
+
+        z-index: 1100;
+    }
+
+    .mobile-menu-button:hover {
+
+        border-color:
+            rgba(139,92,246,.40);
+
+        background:
+            linear-gradient(
+                135deg,
+                rgba(71,125,255,.20),
+                rgba(139,92,246,.18)
+            );
+    }
+
+    .mobile-menu-button span {
+
+        display: block;
+
+        width: 20px;
+        height: 2px;
+
+        border-radius: 10px;
+
+        background:
+            linear-gradient(
+                90deg,
+                #6fa8ff,
+                #a78bfa
+            );
+
+        transition:
+            transform .3s ease,
+            opacity .2s ease;
+    }
+
+    .mobile-menu-button.active span:nth-child(1) {
+
+        transform:
+            translateY(7px)
+            rotate(45deg);
+    }
+
+    .mobile-menu-button.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobile-menu-button.active span:nth-child(3) {
+
+        transform:
+            translateY(-7px)
+            rotate(-45deg);
+    }
+
+
+    /* =================================================
+       OVERLAY
+    ================================================== */
+
+    .mobile-overlay {
+
+        position: fixed;
+
+        inset: 0;
+
+        display: block;
+
+        background:
+            rgba(3,5,12,.72);
+
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        transition:
+            opacity .3s ease,
+            visibility .3s ease;
+
+        z-index: 1050;
+    }
+
+    .mobile-overlay.active {
+
+        opacity: 1;
+
+        visibility: visible;
+    }
+
+
+    /* =================================================
+       MENU
+    ================================================== */
+
+    .mobile-menu {
+
+        position: fixed;
+
+        top: 0;
+        right: 0;
+
+        width:
+            min(390px, 88vw);
+
+        height: 100dvh;
+
+        display: block;
+
+        overflow-y: auto;
+
+        padding: 20px;
+
+        background:
+            linear-gradient(
+                155deg,
+                #10162a 0%,
+                #0d1020 52%,
+                #100e21 100%
+            );
+
+        border-left:
+            1px solid rgba(112,135,255,.16);
+
+        box-shadow:
+            -25px 0 80px rgba(0,0,0,.42);
+
+        transform:
+            translateX(105%);
+
+        transition:
+            transform .35s cubic-bezier(.22,1,.36,1);
+
+        z-index: 1090;
+    }
+
+    .mobile-menu.active {
+
+        transform:
+            translateX(0);
+    }
+
+
+    /* =================================================
+       HEADER
+    ================================================== */
+
+    .mobile-menu-header {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        padding-bottom: 20px;
+
+        border-bottom:
+            1px solid rgba(112,135,255,.12);
+    }
+
+    .mobile-logo {
+
+        color: #ffffff;
+
+        font-size: 1.35rem;
+
+        font-weight: 900;
+
+        text-decoration: none;
+    }
+
+
+    /* BOUTON X */
+
+    .mobile-close-button {
+
+        position: relative;
+
+        width: 40px;
+        height: 40px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        border:
+            1px solid rgba(112,135,255,.16);
+
+        border-radius: 11px;
+
+        background:
+            rgba(255,255,255,.035);
+
+        cursor: pointer;
+    }
+
+    .mobile-close-button span {
+
+        position: absolute;
+
+        width: 18px;
+        height: 2px;
+
+        border-radius: 10px;
+
+        background:
+            #aebaff;
+    }
+
+    .mobile-close-button span:first-child {
+
+        transform:
+            rotate(45deg);
+    }
+
+    .mobile-close-button span:last-child {
+
+        transform:
+            rotate(-45deg);
+    }
+
+
+    /* =================================================
+       USER CARD
+    ================================================== */
+
+    .mobile-user-card {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 13px;
+
+        margin: 20px 0;
+
+        padding: 14px;
+
+        border:
+            1px solid rgba(112,135,255,.13);
+
+        border-radius: 17px;
+
+        background:
+            linear-gradient(
+                135deg,
+                rgba(72,121,255,.09),
+                rgba(139,92,246,.08)
+            );
+    }
+
+    .mobile-avatar {
+
+        width: 43px;
+        height: 43px;
+
+        flex-shrink: 0;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 13px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #4f7cff,
+                #8b5cf6
+            );
+
+        color: #ffffff;
+    }
+
+    .mobile-avatar svg {
+
+        width: 21px;
+        height: 21px;
+
+        fill: none;
+
+        stroke: currentColor;
+
+        stroke-width: 1.8;
+
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .mobile-user-label {
+
+        display: block;
+
+        margin-bottom: 3px;
+
+        color: #76829c;
+
+        font-size: .65rem;
+
+        text-transform: uppercase;
+
+        letter-spacing: .08em;
+    }
+
+    .mobile-user-card strong {
+
+        color: #ffffff;
+
+        font-size: .9rem;
+    }
+
+
+    /* =================================================
+       NAVIGATION
+    ================================================== */
+
+    .mobile-navigation {
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 4px;
+    }
+
+    .mobile-nav-link {
+
+        min-height: 53px;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 13px;
+
+        padding: 0 11px;
+
+        border-radius: 13px;
+
+        color: #aeb7ca;
+
+        text-decoration: none;
+
+        font-size: .87rem;
+
+        font-weight: 700;
+
+        transition:
+            background .2s ease,
+            color .2s ease,
+            transform .2s ease;
+    }
+
+    .mobile-nav-link:hover {
+
+        color: #ffffff;
+
+        background:
+            linear-gradient(
+                90deg,
+                rgba(74,124,255,.10),
+                rgba(139,92,246,.10)
+            );
+
+        transform:
+            translateX(3px);
+    }
+
+
+    /* =================================================
+       ICONES
+    ================================================== */
+
+    .mobile-nav-icon {
+
+        width: 34px;
+        height: 34px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+
+        border-radius: 10px;
+
+        color: #82a9ff;
+
+        background:
+            linear-gradient(
+                135deg,
+                rgba(79,124,255,.13),
+                rgba(139,92,246,.11)
+            );
+
+        border:
+            1px solid rgba(100,130,255,.10);
+    }
+
+    .mobile-nav-icon svg {
+
+        width: 17px;
+        height: 17px;
+
+        fill: none;
+
+        stroke: currentColor;
+
+        stroke-width: 1.7;
+
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+
+    /* =================================================
+       DASHBOARD
+    ================================================== */
+
+    .mobile-dashboard-link {
+
+        color: #ffffff;
+
+        background:
+            linear-gradient(
+                110deg,
+                rgba(65,121,255,.18),
+                rgba(116,81,244,.18),
+                rgba(156,83,248,.12)
+            );
+
+        border:
+            1px solid rgba(106,126,255,.22);
+
+        box-shadow:
+            0 7px 25px rgba(76,81,200,.12);
+    }
+
+    .mobile-dashboard-link .mobile-nav-icon {
+
+        color: #ffffff;
+
+        background:
+            linear-gradient(
+                135deg,
+                #4f7cff,
+                #8b5cf6
+            );
+
+        border: none;
+    }
+
+
+    /* =================================================
+       FLECHE
+    ================================================== */
+
+    .mobile-arrow {
+
+        margin-left: auto;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        color: #8998ff;
+    }
+
+    .mobile-arrow svg {
+
+        width: 17px;
+        height: 17px;
+
+        fill: none;
+
+        stroke: currentColor;
+
+        stroke-width: 1.8;
+
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+
+    /* =================================================
+       SECTIONS
+    ================================================== */
+
+    .mobile-section-title {
+
+        padding:
+            12px
+            11px
+            5px;
+
+        color: #7885a0;
+
+        font-size: .63rem;
+
+        font-weight: 900;
+
+        letter-spacing: .14em;
+    }
+
+
+    /* =================================================
+       SEPARATEUR
+    ================================================== */
+
+    .mobile-divider {
+
+        height: 1px;
+
+        margin: 12px 0;
+
+        background:
+            linear-gradient(
+                90deg,
+                transparent,
+                rgba(112,135,255,.15),
+                rgba(139,92,246,.15),
+                transparent
+            );
+    }
+
+
+    /* =================================================
+       FORMATEUR
+    ================================================== */
+
+    .mobile-trainer-link {
+
+        color: #a9d5ff;
+    }
+
+    .mobile-trainer-link .mobile-nav-icon {
+
+        color: #83c0ff;
+    }
+
+
+    /* =================================================
+       INSCRIPTION
+    ================================================== */
+
+    .mobile-register {
+
+        min-height: 51px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        padding: 0 16px;
+
+        border-radius: 13px;
+
+        color: #ffffff;
+
+        background:
+            linear-gradient(
+                135deg,
+                #4f7cff,
+                #7256f4,
+                #985cf8
+            );
+
+        box-shadow:
+            0 9px 25px rgba(91,82,239,.24);
+
+        text-decoration: none;
+
+        font-size: .84rem;
+
+        font-weight: 900;
+    }
+
+    .mobile-register svg {
+
+        width: 18px;
+        height: 18px;
+
+        fill: none;
+
+        stroke: currentColor;
+
+        stroke-width: 1.8;
+
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+
+    /* =================================================
+       LOGOUT
+    ================================================== */
+
+    .mobile-logout {
+
+        min-height: 51px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        padding: 0 14px;
+
+        border-radius: 13px;
+
+        color: #ff9eae;
+
+        background:
+            rgba(255,75,105,.055);
+
+        border:
+            1px solid rgba(255,75,105,.10);
+
+        text-decoration: none;
+
+        font-size: .82rem;
+
+        font-weight: 800;
+    }
+
+    .mobile-logout-left {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+    }
+
+    .mobile-logout svg {
+
+        width: 17px;
+        height: 17px;
+
+        fill: none;
+
+        stroke: currentColor;
+
+        stroke-width: 1.8;
+
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .logout-arrow {
+        opacity: .65;
+    }
+
+
+    /* =================================================
+       FOOTER MOBILE
+    ================================================== */
+
+    .site-footer {
+        margin-top: 35px;
+    }
+
+    .footer-inner {
+
+        width: 88%;
+
+        padding:
+            28px 0 22px;
+
+        grid-template-columns:
+            1fr 1fr;
+
+        gap:
+            25px 20px;
+    }
+
+    .footer-brand {
+
+        grid-column:
+            1 / -1;
+
+        max-width: none;
+    }
+
+    .footer-bottom {
+
+        width: 88%;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 4px;
+
+        padding:
+            12px 0 15px;
+    }
+
+
+    body.mobile-menu-open {
+        overflow: hidden;
+    }
+
+}
+
+
+/* =====================================================
+   PETITS TELEPHONES
+===================================================== */
+
+@media (max-width: 420px) {
+
+    .mobile-menu {
+
+        width: 92vw;
+
+        padding: 18px;
+    }
+
+    .mobile-nav-link {
+        min-height: 50px;
+    }
+
+    .footer-inner {
+
+        grid-template-columns: 1fr;
+
+        gap: 22px;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+}
+/* =====================================================
+   CORRECTION FINALE — MENU MOBILE
+   Alignement parfaitement symétrique
+===================================================== */
+
+@media (max-width: 900px) {
+
+    /* Le menu occupe toute sa largeur disponible */
+    .mobile-menu {
+        box-sizing: border-box;
+        width: min(390px, 88vw);
+    }
+
+    /* La navigation devient une vraie colonne régulière */
+    .mobile-navigation {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        box-sizing: border-box;
+    }
+
+    /* TOUS les boutons ont exactement la même largeur */
+    .mobile-nav-link,
+    .mobile-dashboard-link,
+    .mobile-register,
+    .mobile-logout {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    /* Liens standards */
+    .mobile-nav-link {
+        min-height: 56px;
+        height: 56px;
+
+        display: flex;
+        align-items: center;
+
+        padding: 0 14px;
+
+        border-radius: 14px;
+
+        box-sizing: border-box;
+    }
+
+    /* Icônes parfaitement identiques */
+    .mobile-nav-icon {
+        width: 38px;
+        height: 38px;
+
+        min-width: 38px;
+        max-width: 38px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 11px;
+
+        box-sizing: border-box;
+    }
+
+    .mobile-nav-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* Texte : même position sur chaque ligne */
+    .mobile-nav-link > span:not(.mobile-nav-icon):not(.mobile-arrow) {
+        flex: 1;
+
+        min-width: 0;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Dashboard */
+    .mobile-dashboard-link {
+        min-height: 58px;
+        height: 58px;
+
+        padding: 0 14px;
+
+        border-radius: 15px;
+
+        box-sizing: border-box;
+    }
+
+    .mobile-dashboard-link .mobile-nav-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        max-width: 40px;
+    }
+
+    /* Flèche toujours à droite */
+    .mobile-arrow {
+        width: 24px;
+        min-width: 24px;
+
+        margin-left: auto;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Titres de sections */
+    .mobile-section-title {
+        width: 100%;
+        box-sizing: border-box;
+
+        padding: 10px 14px 3px;
+    }
+
+    /* Séparateurs */
+    .mobile-divider {
+        width: 100%;
+        box-sizing: border-box;
+
+        margin: 10px 0;
+    }
+
+    /* Inscription */
+    .mobile-register {
+        min-height: 56px;
+        height: 56px;
+
+        padding: 0 16px;
+
+        border-radius: 14px;
+
+        box-sizing: border-box;
+    }
+
+    /* Déconnexion */
+    .mobile-logout {
+        min-height: 56px;
+        height: 56px;
+
+        padding: 0 16px;
+
+        border-radius: 14px;
+
+        box-sizing: border-box;
+    }
+
+    .mobile-logout-left {
+        min-width: 0;
+        flex: 1;
+
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+}
+
+
+/* =====================================================
+   PETITS TELEPHONES
+===================================================== */
+
+@media (max-width: 420px) {
+
+    .mobile-menu {
+        width: 92vw;
+        padding: 16px;
+    }
+
+    .mobile-navigation {
+        gap: 7px;
+    }
+
+    .mobile-nav-link {
+        height: 54px;
+        min-height: 54px;
+    }
+
+    .mobile-dashboard-link,
+    .mobile-register,
+    .mobile-logout {
+        height: 55px;
+        min-height: 55px;
+    }
+
+}
+</style>
+
+<!-- Navigation mobile accessible et réglages rapides -->
+<nav class="fs-bottom-nav" aria-label="Navigation principale mobile">
+ <a href="{% url 'home' %}" data-fs-nav="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M9 21v-6h6v6"/></svg><span class="fs-nav-label">Accueil</span></a>
+ <a href="{% url 'course_list' %}" data-fs-nav="courses"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 0 4 23zM4 18h16"/></svg><span class="fs-nav-label">Cours</span></a>
+ <a href="{% url 'product_list' %}" data-fs-nav="products"><svg viewBox="0 0 24 24"><path d="M4 7h16v14H4zM8 7V5a4 4 0 0 1 8 0v2"/></svg><span class="fs-nav-label">Produits</span></a>
+ <a href="{% url 'document_list' %}" data-fs-nav="documents"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></svg><span class="fs-nav-label">Documents</span></a>
+ <button type="button" id="fsSettingsToggle" aria-expanded="false" aria-controls="fsSettingsPanel"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 12l-2-1 1-3 2 0 1-2-1-2 3-1 1 2h2l1-2 3 1-1 2 1 2 2 0 1 3-2 1v2l2 1-1 3-2 0-1 2-3-1-1-2H9l-1 2-3-1 1-2-1-2z"/></svg><span class="fs-nav-label">Réglages</span></button>
+</nav>
+<section class="fs-settings-panel" id="fsSettingsPanel" aria-label="Réglages rapides">
+ <h3>Apparence</h3>
+ <div class="fs-theme-options" role="group" aria-label="Choisir le thème">
+  <button type="button" data-fs-theme-choice="light">☀️ Clair</button>
+  <button type="button" data-fs-theme-choice="dark">🌙 Sombre</button>
+  <button type="button" data-fs-theme-choice="system">⚙️ Auto</button>
+ </div>
+ <div class="fs-settings-links">
+  <a href="{% url 'about' %}">À propos</a>
+  <a href="{% url 'privacy_policy' %}">Confidentialité</a>
+  <a href="{% url 'terms_of_use' %}">Conditions</a>
+  {% if user.is_authenticated %}<a href="{% url 'profile' %}">Mon profil</a>{% else %}<a href="{% url 'login' %}">Connexion</a>{% endif %}
+ </div>
+</section>
+<script>
+(function(){
+ const root=document.documentElement, panel=document.getElementById('fsSettingsPanel'), toggle=document.getElementById('fsSettingsToggle');
+ const prefKey='formashop-theme';
+ function applyTheme(choice){
+  const actual=choice==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):choice;
+  root.dataset.fsTheme=actual; root.dataset.fsThemeChoice=choice;
+  document.querySelectorAll('[data-fs-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fsThemeChoice===choice)));
+ }
+ let choice='system'; try{choice=localStorage.getItem(prefKey)||'system';}catch(e){}
+ applyTheme(choice);
+ document.querySelectorAll('[data-fs-theme-choice]').forEach(b=>b.addEventListener('click',()=>{
+  choice=b.dataset.fsThemeChoice;applyTheme(choice);try{localStorage.setItem(prefKey,choice);}catch(e){}
+ }));
+ if(toggle&&panel){toggle.addEventListener('click',()=>{
+  const open=panel.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.classList.toggle('active',open);
+ });
+ document.addEventListener('click',e=>{if(panel.classList.contains('open')&&!panel.contains(e.target)&&!toggle.contains(e.target)){panel.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.classList.remove('active');}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.classList.remove('open');toggle.setAttribute('aria-expanded','false');}});}
+ const path=location.pathname;
+ document.querySelectorAll('[data-fs-nav]').forEach(a=>{
+  const key=a.dataset.fsNav, active=(key==='home'&&path==='/')||(key==='courses'&&path.startsWith('/courses/'))||(key==='products'&&path.startsWith('/products/'))||(key==='documents'&&path.startsWith('/documents/'));
+  if(active)a.classList.add('active');
+ });
+ // Reveal on scroll: use a conservative set of semantic content blocks, excluding forms and controls.
+ const targets=document.querySelectorAll('.section-title,.section-header,.course-card,.product-card,.document-card,.feature-card,.category-card,.home-section');
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  targets.forEach(el=>el.classList.add('fs-reveal'));
+  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('fs-visible');io.unobserve(entry.target);}}),{threshold:.12});
+  targets.forEach(el=>io.observe(el));
+ }else targets.forEach(el=>el.classList.add('fs-visible'));
+})();
+</script>
+
+<div id="pwa-status" role="status" aria-live="polite"
+     style="display:none;position:fixed;bottom:16px;left:16px;right:16px;z-index:9998;padding:12px 16px;border-radius:14px;background:#111827;color:#e5e7eb;border:1px solid #374151;font:14px system-ui">
+</div>
+
+<button id="pwa-install" type="button"
+        style="display:none;position:fixed;right:18px;bottom:76px;z-index:9999;border:0;border-radius:14px;padding:14px 18px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:white;font-weight:800;box-shadow:0 12px 32px #0006;cursor:pointer">
+    ⬇ Installer FormaShop
+</button>
+{% if request.user.is_authenticated %}
+  {% include "accounts/push_prompt.html" %}
+{% endif %}
+<script>
+(function () {
+    const installButton = document.getElementById("pwa-install");
+    const status = document.getElementById("pwa-status");
+    let installPrompt = null;
+
+    function showStatus(message) {
+        status.textContent = message;
+        status.style.display = "block";
+    }
+
+    function updateConnection() {
+        if (navigator.onLine) {
+            status.style.display = "none";
+        } else {
+            showStatus("Mode hors ligne : certaines pages déjà consultées peuvent rester disponibles. Les commandes nécessitent Internet.");
+        }
+    }
+
+    window.addEventListener("online", updateConnection);
+    window.addEventListener("offline", updateConnection);
+
+    window.addEventListener("beforeinstallprompt", function (event) {
+        event.preventDefault();
+        installPrompt = event;
+        installButton.style.display = "block";
+    });
+
+    installButton.addEventListener("click", async function () {
+        if (!installPrompt) {
+            showStatus("Sur iPhone : ouvrez le menu Partager de Safari, puis choisissez « Sur l’écran d’accueil ».");
+            return;
+        }
+
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+        installButton.style.display = "none";
+    });
+
+    window.addEventListener("appinstalled", function () {
+        installButton.style.display = "none";
+        showStatus("FormaShop a été installée.");
+    });
+
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+        window.addEventListener("load", function () {
+            navigator.serviceWorker.register("/service-worker.js")
+                .then(function (registration) {
+                    console.log("FormaShop PWA enregistrée :", registration.scope);
+                })
+                .catch(function (error) {
+                    console.error("Échec du service worker :", error);
+                });
+        });
+    }
+
+    updateConnection();
+})();
+</script>
+
+</body>
+</html>

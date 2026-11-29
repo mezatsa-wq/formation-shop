@@ -1,0 +1,449 @@
+{% extends "base.html" %}
+
+{% block title %}Devenir formateur — FormaShop{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .trainer-page {
+        max-width: 900px;
+        margin: 45px auto;
+        padding: 0 20px 70px;
+        color: #f5f3ff;
+    }
+
+    .trainer-card {
+        background: linear-gradient(
+            145deg,
+            #171a31,
+            #0f1320
+        );
+        border: 1px solid rgba(143,112,255,.18);
+        border-radius: 26px;
+        padding: 34px;
+        box-shadow: 0 22px 55px rgba(0,0,0,.28);
+    }
+
+    .trainer-header {
+        margin-bottom: 30px;
+    }
+
+    .trainer-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 13px;
+        border-radius: 999px;
+        background: rgba(105,88,245,.12);
+        border: 1px solid rgba(105,88,245,.22);
+        color: #b8aaff;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .trainer-header h1 {
+        margin: 0 0 10px;
+        font-size: 32px;
+        color: #ffffff;
+    }
+
+    .trainer-header p {
+        margin: 0;
+        color: #9995b2;
+        line-height: 1.7;
+    }
+
+    .success-box {
+        padding: 28px;
+        border-radius: 20px;
+        background: linear-gradient(
+            135deg,
+            rgba(24,168,120,.13),
+            rgba(36,201,152,.05)
+        );
+        border: 1px solid rgba(36,201,152,.28);
+        margin-bottom: 25px;
+    }
+
+    .success-icon {
+        font-size: 42px;
+        margin-bottom: 12px;
+    }
+
+    .success-box h2 {
+        margin: 0 0 10px;
+        color: #71e0ba;
+        font-size: 24px;
+    }
+
+    .success-box p {
+        margin: 8px 0;
+        color: #c8c4dc;
+        line-height: 1.7;
+    }
+
+    .success-steps {
+        margin-top: 20px;
+        display: grid;
+        gap: 10px;
+    }
+
+    .success-step {
+        padding: 13px 15px;
+        border-radius: 12px;
+        background: rgba(255,255,255,.035);
+        border: 1px solid rgba(255,255,255,.06);
+        color: #ddd9f5;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #ddd9f5;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px 15px;
+        border-radius: 13px;
+        border: 1px solid rgba(255,255,255,.09);
+        background: #0c1020;
+        color: #ffffff;
+        outline: none;
+        font-size: 14px;
+        transition: .2s ease;
+        font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: rgba(143,112,255,.65);
+        box-shadow: 0 0 0 3px rgba(105,88,245,.10);
+    }
+
+    .form-group textarea {
+        min-height: 150px;
+        resize: vertical;
+        line-height: 1.6;
+    }
+
+    .error-box {
+        margin-bottom: 20px;
+        padding: 14px 16px;
+        border-radius: 13px;
+        background: rgba(255,70,100,.09);
+        border: 1px solid rgba(255,70,100,.24);
+        color: #ff9aac;
+        line-height: 1.6;
+    }
+
+    .submit-btn {
+        width: 100%;
+        border: 0;
+        cursor: pointer;
+        padding: 15px 20px;
+        border-radius: 13px;
+        background: linear-gradient(
+            135deg,
+            #6958f5,
+            #8f70ff
+        );
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 800;
+        box-shadow: 0 10px 28px rgba(105,88,245,.25);
+        transition: .2s ease;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 32px rgba(105,88,245,.32);
+    }
+
+    .bottom-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 24px;
+        flex-wrap: wrap;
+    }
+
+    .secondary-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 18px;
+        border-radius: 12px;
+        text-decoration: none;
+        background: #20243a;
+        border: 1px solid rgba(255,255,255,.08);
+        color: #ddd9f5;
+        font-weight: 700;
+        transition: .2s ease;
+    }
+
+    .secondary-btn:hover {
+        transform: translateY(-2px);
+        color: #ffffff;
+        border-color: rgba(143,112,255,.30);
+    }
+
+    .info-box {
+        margin-top: 22px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: rgba(105,88,245,.08);
+        border: 1px solid rgba(105,88,245,.16);
+        color: #aaa5c7;
+        line-height: 1.6;
+        font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+
+        .trainer-page {
+            margin: 20px auto;
+            padding: 0 12px 45px;
+        }
+
+        .trainer-card {
+            padding: 21px;
+            border-radius: 19px;
+        }
+
+        .trainer-header h1 {
+            font-size: 25px;
+        }
+
+        .success-box {
+            padding: 21px;
+        }
+
+        .bottom-actions {
+            flex-direction: column;
+        }
+
+        .secondary-btn {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+
+<div class="trainer-page">
+
+    <div class="trainer-card">
+
+        {% if submitted %}
+
+            <div class="success-box">
+
+                <div class="success-icon">
+                    🎉
+                </div>
+
+                <h2>
+                    Votre candidature a bien été déposée !
+                </h2>
+
+                <p>
+                    Merci pour votre candidature pour devenir formateur
+                    sur <strong>FormaShop</strong>.
+                </p>
+
+                <p>
+                    Votre demande a été transmise à l'administration.
+                    Elle doit maintenant être étudiée et validée par un administrateur.
+                </p>
+
+                <div class="success-steps">
+
+                    <div class="success-step">
+                        ✅ <strong>Candidature enregistrée</strong>
+                    </div>
+
+                    <div class="success-step">
+                        ⏳ <strong>En attente de l'admission par l'administrateur</strong>
+                    </div>
+
+                    <div class="success-step">
+                        📚 <strong>Après approbation, vous pourrez gérer vos formations</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="bottom-actions">
+
+                <a href="{% url 'dashboard' %}"
+                   class="secondary-btn">
+                    📊 Aller au dashboard
+                </a>
+
+                <a href="{% url 'home' %}"
+                   class="secondary-btn">
+                    ← Retour à l'accueil
+                </a>
+
+            </div>
+
+
+        {% else %}
+
+            <div class="trainer-header">
+
+                <div class="trainer-badge">
+                    🎓 ESPACE FORMATEUR
+                </div>
+
+                <h1>
+                    Devenir formateur
+                </h1>
+
+                <p>
+                    Partagez vos connaissances, créez des formations
+                    et développez votre activité sur FormaShop.
+                </p>
+
+            </div>
+
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="error-box">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+
+                <div class="form-group">
+
+                    <label for="full_name">
+                        Nom complet
+                    </label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder="Votre nom complet"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Numéro de téléphone
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Ex : 6XXXXXXXX"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="expertise">
+                        Domaine d'expertise
+                    </label>
+
+                    <input
+                        type="text"
+                        id="expertise"
+                        name="expertise"
+                        placeholder="Ex : Développement web, Data Science..."
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Présentez votre expérience
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Expliquez votre expérience, vos compétences et les formations que vous souhaitez proposer..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <button type="submit"
+                        class="submit-btn">
+
+                    🚀 Envoyer ma candidature
+
+                </button>
+
+            </form>
+
+
+            <div class="info-box">
+
+                💡 <strong>Après l'envoi :</strong>
+                votre candidature sera transmise à l'administration.
+                Vous devrez attendre son approbation avant de pouvoir
+                publier vos formations et documents comme formateur.
+
+            </div>
+
+
+            <div class="bottom-actions">
+
+                <a href="{% url 'dashboard' %}"
+                   class="secondary-btn">
+                    ← Retour au dashboard
+                </a>
+
+                <a href="{% url 'home' %}"
+                   class="secondary-btn">
+                    🏠 Accueil
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

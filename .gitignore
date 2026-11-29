@@ -1,0 +1,22 @@
+# Base de données SQLite
+db.sqlite3
+db_avant_restauration.sqlite3
+db_sauvegarde.sqlite3
+*.sqlite3-journal
+
+# Python
+__pycache__/
+*.py[cod]
+# Clés privées VAPID et scripts temporaires
+vapid_private.pem
+vapid_public.pem
+scripts/generate_vapid.py
+
+# Variables et fichiers de configuration locaux
+.env
+.env.*
+!.env.example
+
+
+# Fichiers de sauvegarde
+*.backup
